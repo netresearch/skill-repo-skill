@@ -18,7 +18,7 @@ This document states what a user can expect from this repository in terms of sec
 | Release artefacts | archives, `SHA256SUMS.txt` and its Sigstore bundle, built by `.github/workflows/release.yml` | Downloaded by users from GitHub releases |
 | Maintainer tooling | `scripts/`, `Build/`, `.github/workflows/ab-evals-*.yml`, `tests/` | In this repository's CI and on maintainers' machines |
 
-The scripts have no network listener and store no credentials. Only the fleet driver and `scripts/verify-harness.sh` (one read-only `gh api` lookup of the organisation's pull request template) talk to GitHub, and both use the operator's existing `gh` login.
+The scripts have no network listener and store no credentials. Only the fleet driver talks to GitHub, and it uses the operator's existing `gh` login.
 
 ## Security requirements
 
