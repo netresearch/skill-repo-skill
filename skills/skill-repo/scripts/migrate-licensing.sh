@@ -214,11 +214,26 @@ See the individual license files for full terms."""
 # A copyright line already in the section (the README template puts one
 # there) is kept below the new text: the holder is the repository's, as in
 # LICENSE-MIT, and the script must not drop or replace it.
+#
+# The boundary is searched in a copy whose HTML comments are blanked out,
+# character for character, so a heading inside a comment (the template's
+# commented "## German summary") does not end the section. A complete comment
+# inside the section is kept verbatim after the copyright lines, and the
+# whitespace before the next heading stays as it was (issue #494).
 pattern = r'## License\n.*?(?=\n## |\n---|\Z)'
-def replace_license(m):
-    kept = re.findall(r'^Copyright \(c\) .*$', m.group(0), flags=re.M)
-    return new_license + ("\n\n" + "\n".join(kept) if kept else "")
-content = re.sub(pattern, replace_license, content, flags=re.DOTALL)
+comment = re.compile(r'<!--.*?-->', re.DOTALL)
+masked = comment.sub(lambda c: re.sub(r'[^\n]', ' ', c.group(0)), content)
+def replace_license(start, end):
+    section = content[start:end]
+    kept = [k.rstrip() for k in re.findall(r'^Copyright \(c\) .*$', masked[start:end], flags=re.M)]
+    comments = comment.findall(section)
+    trailing = section[len(section.rstrip()):]
+    return (new_license
+            + ("\n\n" + "\n".join(kept) if kept else "")
+            + ("\n\n" + "\n\n".join(comments) if comments else "")
+            + trailing)
+for m in reversed(list(re.finditer(pattern, masked, flags=re.DOTALL))):
+    content = content[:m.start()] + replace_license(m.start(), m.end()) + content[m.end():]
 
 # Fix structure diagrams
 content = re.sub(
