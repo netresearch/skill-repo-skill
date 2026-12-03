@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Agent Plugins 1.0.0 compatibility
 
@@ -12,7 +12,7 @@
 - What validation enforces
 - Out of scope
 
-Netresearch skill repos ship **two** manifests. This page says what each one is
+Lufox skill repos ship **two** manifests. This page says what each one is
 for, which is authoritative, and how to migrate a repo that has only the
 Claude Code one.
 
@@ -58,10 +58,10 @@ Skills need no change: `skills/<name>/SKILL.md` is what both specs discover.
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "skill-repo",
   "version": "1.27.0",
-  "description": "Guide for structuring Netresearch skill repositories",
+  "description": "Guide for structuring Lufox skill repositories",
   "author": {
-    "name": "Netresearch DTT GmbH",
-    "url": "https://www.netresearch.de"
+    "name": "Lufox Digital GmbH",
+    "url": "https://www.lufox.de"
   },
   "repository": "https://github.com/netresearch/skill-repo-skill",
   "license": "(MIT AND CC-BY-SA-4.0)"
@@ -137,5 +137,5 @@ and permissions stay client-specific, so `claude-code-marketplace` entries and
 the composer/npm channels are unaffected by this standard.
 
 An `mcp.json` at the package root is the portable way to ship MCP servers. No
-Netresearch skill repo ships one today; add it only alongside a real server, and
+Lufox skill repo ships one today; add it only alongside a real server, and
 keep its `$schema` version equal to the one in `plugin.json`.

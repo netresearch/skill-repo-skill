@@ -1,11 +1,11 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Installation Methods
 
 ## Contents
 
-- Method 1: Netresearch Marketplace (Recommended)
+- Method 1: Lufox Marketplace (Recommended)
 - Method 2: Skills Directory (no marketplace)
 - Method 3: Download Release
 - Method 4: Composer (PHP Projects)
@@ -13,11 +13,11 @@
 - Choosing a Method
 - Directory Locations
 
-Five methods for installing Netresearch skills.
+Five methods for installing Lufox skills.
 
-## Method 1: Netresearch Marketplace (Recommended)
+## Method 1: Lufox Marketplace (Recommended)
 
-The marketplace aggregates all Netresearch skills in one place.
+The marketplace aggregates all Lufox skills in one place.
 
 ### Setup
 

@@ -4,7 +4,7 @@
   "private": true,
   "description": "{Skill description}",
   "license": "(MIT AND CC-BY-SA-4.0)",
-  "author": "Netresearch DTT GmbH (https://www.netresearch.de/)",
+  "author": "Lufox Digital GmbH (https://www.lufox.de/)",
   "homepage": "https://github.com/netresearch/{repo-name}",
   "repository": {
     "type": "git",

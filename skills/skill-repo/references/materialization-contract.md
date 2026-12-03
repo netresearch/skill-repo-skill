@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Materialization Contract
 
@@ -293,7 +293,7 @@ was loaded in **1 of 25 trials**, because its description never named those
 artefacts. Its 30 evals all passed throughout: 29 of their prompts are phrased
 in the skill's own vocabulary (*"Check this TYPO3 extension for conformance to
 current standards"*), so they measure what it does once loaded and cannot see
-that nothing reaches it. Across the 58 installed Netresearch skills there are
+that nothing reaches it. Across the 58 installed Lufox skills there are
 **1335 evals and no trigger evals**.
 
 Two consequences for anyone reading an A/B result:

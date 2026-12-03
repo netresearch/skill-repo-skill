@@ -1,12 +1,12 @@
 ---
 # SPDX-License-Identifier: CC-BY-SA-4.0
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 name: skill-repo
 description: "Use when creating skill repositories, standardizing or validating skill repo structure, setting up composer/release workflows, configuring split licensing (MIT + CC-BY-SA-4.0), fixing plugin.json / SKILL.md validation or version-parity errors, writing or validating skill evals, selection tests or captured agent evidence, or releasing a skill version (version bump, tagging)."
 license: "(MIT AND CC-BY-SA-4.0). See LICENSE-MIT and LICENSE-CC-BY-SA-4.0"
 compatibility: "Requires bash 4.3+, python3 3.11+, and uv (runs the Python scripts)."
 metadata:
-  author: Netresearch DTT GmbH
+  author: Lufox Digital GmbH
   version: "4.4.0"
   repository: https://github.com/netresearch/skill-repo-skill
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/*) Bash(bash ${CLAUDE_SKILL_DIR}/scripts/*) Bash(uv run ${CLAUDE_SKILL_DIR}/scripts/*) Bash(skills/skill-repo/scripts/*) Bash(bash skills/skill-repo/scripts/*) Read Write Glob Grep
@@ -41,7 +41,7 @@ allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/*) Bash(bash ${CLAUDE_SKILL_DIR}
 | `scripts/**`, `.github/workflows/**`, `*.sh`, `*.py`, `*.php` | MIT |
 | `composer.json`, `plugin.json`, config files | MIT |
 
-SPDX: `(MIT AND CC-BY-SA-4.0)`. Copyright: `Netresearch DTT GmbH`. No bare `LICENSE` — split files only. Internal repositories keep their author's licence (`LICENSE_MODEL=declared`).
+SPDX: `(MIT AND CC-BY-SA-4.0)`. Copyright: `Lufox Digital GmbH` (formerly Netresearch DTT GmbH; the validator accepts both names while the fleet is renamed). No bare `LICENSE` — split files only. Internal repositories keep their author's licence (`LICENSE_MODEL=declared`).
 
 ## SKILL.md Frontmatter
 
@@ -66,7 +66,7 @@ Root `plugin.json` ([Agent Plugins 1.0.0](https://agent-plugins.org), closed fie
   "name": "skill-name",
   "version": "1.0.0",
   "license": "(MIT AND CC-BY-SA-4.0)",
-  "author": {"name": "Netresearch DTT GmbH", "url": "https://www.netresearch.de"}
+  "author": {"name": "Lufox Digital GmbH", "url": "https://www.lufox.de"}
 }
 ```
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 # Dogfood caller: runs the org-reusable npm-pack-smoke workflow against
 # this repo's own tarball on every PR and main push. If this repo's

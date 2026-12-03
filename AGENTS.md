@@ -1,14 +1,14 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # AGENTS.md
 
 ## Repository Purpose
 
-This repository (`netresearch/skill-repo-skill`) defines the standard structure for all Netresearch skill repositories. It provides:
+This repository (`netresearch/skill-repo-skill`) defines the standard structure for all Lufox skill repositories. It provides:
 
 - The **skill-repo skill** itself (how to create and maintain skill repos)
-- **Reusable CI workflows** consumed by all 29+ Netresearch skill repos
+- **Reusable CI workflows** consumed by all 29+ Lufox skill repos
 - **Validation tooling** and **migration scripts**
 - **Templates** for bootstrapping new skill repos
 
@@ -58,7 +58,7 @@ Required files: `LICENSE-MIT` and `LICENSE-CC-BY-SA-4.0` (not a single `LICENSE`
 
 SPDX expression in `composer.json` and `plugin.json`: `(MIT AND CC-BY-SA-4.0)`
 
-Copyright entity: `Netresearch DTT GmbH`
+Copyright entity: `Lufox Digital GmbH` (formerly Netresearch DTT GmbH)
 
 ### SKILL.md Format
 

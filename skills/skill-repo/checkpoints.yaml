@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 # Checkpoints for skill-repo
-# Validates Netresearch skill repository structure and conventions
+# Validates Lufox skill repository structure and conventions
 
 version: 1
 skill_id: skill-repo
@@ -33,10 +33,12 @@ mechanical:
     severity: error
     desc: "Bare LICENSE file must not exist (use split licensing)"
 
+  # Netresearch DTT GmbH was renamed Lufox Digital GmbH; both names pass
+  # until every skill repository carries the new one.
   - id: SR-04
-    type: contains
+    type: regex
     target: LICENSE-MIT
-    pattern: "Netresearch DTT GmbH"
+    pattern: "Lufox Digital GmbH|Netresearch DTT GmbH"
     severity: error
     desc: "LICENSE-MIT must use correct entity name"
 
@@ -150,11 +152,11 @@ mechanical:
     desc: "README should have Installation section"
 
   - id: SR-20
-    type: contains
+    type: regex
     target: README.md
-    pattern: "Netresearch"
+    pattern: "Lufox|Netresearch"
     severity: warning
-    desc: "README should reference Netresearch"
+    desc: "README should reference Lufox"
 
   # SKILL.md checks
   - id: SR-21
@@ -283,7 +285,7 @@ llm_reviews:
   - id: SR-32
     domain: repo-health
     prompt: |
-      Review the README.md for a Netresearch skill repository:
+      Review the README.md for a Lufox skill repository:
       1. Does it clearly explain what the skill does?
       2. Does it have Installation section with marketplace/release/composer options?
       3. Does the License section correctly describe split licensing (MIT + CC-BY-SA-4.0)?
@@ -298,7 +300,7 @@ llm_reviews:
   - id: SR-33
     domain: repo-health
     prompt: |
-      Review the SKILL.md for a Netresearch skill:
+      Review the SKILL.md for a Lufox skill:
       1. Does frontmatter have only name + description fields?
       2. Does description start with "Use when"?
       3. Is the content clear and actionable for an AI agent?

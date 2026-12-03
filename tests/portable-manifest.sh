@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # tests/portable-manifest.sh — cover the Agent Plugins 1.0.0 portable manifest:
 #   * validate-skill.sh verdicts for ./plugin.json (schema, name, closed field
 #     set, parity with .claude-plugin/plugin.json, skills/ discoverability)
@@ -40,8 +40,8 @@ fixture() {
   "version": "1.0.0",
   "license": "(MIT AND CC-BY-SA-4.0)",
   "author": {
-    "name": "Netresearch DTT GmbH",
-    "url": "https://www.netresearch.de"
+    "name": "Lufox Digital GmbH",
+    "url": "https://www.lufox.de"
   }
 }
 JSON
@@ -50,8 +50,8 @@ JSON
   "name": "demo",
   "version": "1.0.0",
   "author": {
-    "name": "Netresearch DTT GmbH",
-    "url": "https://www.netresearch.de"
+    "name": "Lufox Digital GmbH",
+    "url": "https://www.lufox.de"
   },
   "license": "(MIT AND CC-BY-SA-4.0)",
   "skills": [
@@ -157,7 +157,7 @@ python3 - "$d/plugin.json" <<'PY'
 import json, sys
 p = sys.argv[1]
 d = json.load(open(p))
-d["author"] = "Netresearch DTT GmbH"
+d["author"] = "Lufox Digital GmbH"
 json.dump(d, open(p, "w"), indent=2)
 PY
 assert_line expect "$d" "author must be an object" "author string: rejected"

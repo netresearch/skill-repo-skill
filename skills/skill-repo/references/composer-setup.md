@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Composer Setup for Skills
 
@@ -15,7 +15,7 @@
 - Integration with Plugin
 - Troubleshooting
 
-Guide for adding Composer distribution to Netresearch skills.
+Guide for adding Composer distribution to Lufox skills.
 
 ## When to Add composer.json
 
@@ -40,9 +40,9 @@ Add `composer.json` to ALL skills **EXCEPT** those explicitly targeting non-PHP 
   "license": "(MIT AND CC-BY-SA-4.0)",
   "authors": [
     {
-      "name": "Netresearch DTT GmbH",
+      "name": "Lufox Digital GmbH",
       "email": "plugins@netresearch.de",
-      "homepage": "https://www.netresearch.de/",
+      "homepage": "https://www.lufox.de/",
       "role": "Manufacturer"
     }
   ],
@@ -136,7 +136,7 @@ Check the result where Composer looks, not on the package page: `https://repo.pa
 
 ### Renaming the package
 
-Changing `name` in `composer.json` does not rename anything on Packagist. Packagist keeps the package under the name it was submitted with and publishes every later tag there, so the new name answers 404 and `composer require <new name>` fails with "Could not find a matching version of package". Until 2026-10-18 none of the 39 Netresearch skill repos was installable under its `composer.json` name: 16 were on Packagist only under an older name (`agent-*`, `agents-skill`), and 23 had never been submitted.
+Changing `name` in `composer.json` does not rename anything on Packagist. Packagist keeps the package under the name it was submitted with and publishes every later tag there, so the new name answers 404 and `composer require <new name>` fails with "Could not find a matching version of package". Until 2026-10-18 none of the 39 Lufox skill repos was installable under its `composer.json` name: 16 were on Packagist only under an older name (`agent-*`, `agents-skill`), and 23 had never been submitted.
 
 A rename therefore takes three steps:
 

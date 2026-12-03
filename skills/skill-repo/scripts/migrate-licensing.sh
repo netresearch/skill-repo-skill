@@ -1,6 +1,6 @@
 #!/bin/bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # migrate-licensing.sh - Migrate a skill repo from single LICENSE to split licensing
 # Usage: ./migrate-licensing.sh [<repo-root-path>]
 #        ./migrate-licensing.sh --help
@@ -49,7 +49,7 @@ if [[ -f "$REPO_DIR/LICENSE" ]]; then
         cat > "$REPO_DIR/LICENSE-MIT" << MITEOF
 MIT License
 
-Copyright (c) $YEAR Netresearch DTT GmbH
+Copyright (c) $YEAR Lufox Digital GmbH
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -94,14 +94,14 @@ PYEOF
     git -C "$REPO_DIR" rm -f LICENSE 2>/dev/null || rm -f "$REPO_DIR/LICENSE"
 elif [[ -f "$REPO_DIR/LICENSE-MIT" ]]; then
     # Already migrated. Writing it again from scratch would replace a copyright
-    # holder the first run deliberately preserved with Netresearch's.
+    # holder the first run deliberately preserved with Lufox's.
     echo "INFO: LICENSE-MIT already exists — leaving it untouched"
 else
     echo "INFO: No LICENSE found — creating LICENSE-MIT from scratch"
     cat > "$REPO_DIR/LICENSE-MIT" << MITEOF
 MIT License
 
-Copyright (c) $YEAR Netresearch DTT GmbH
+Copyright (c) $YEAR Lufox Digital GmbH
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -127,7 +127,7 @@ fi
 cat > "$REPO_DIR/LICENSE-CC-BY-SA-4.0" << CCEOF
 Creative Commons Attribution-ShareAlike 4.0 International
 
-Copyright (c) $YEAR Netresearch DTT GmbH
+Copyright (c) $YEAR Lufox Digital GmbH
 
 This work is licensed under the Creative Commons Attribution-ShareAlike 4.0
 International License. To view a copy of this license, visit
@@ -210,9 +210,15 @@ This project uses split licensing:
 
 See the individual license files for full terms."""
 
-# Match ## License section until next ## heading or --- or end of file
+# Match ## License section until next ## heading or --- or end of file.
+# A copyright line already in the section (the README template puts one
+# there) is kept below the new text: the holder is the repository's, as in
+# LICENSE-MIT, and the script must not drop or replace it.
 pattern = r'## License\n.*?(?=\n## |\n---|\Z)'
-content = re.sub(pattern, new_license, content, flags=re.DOTALL)
+def replace_license(m):
+    kept = re.findall(r'^Copyright \(c\) .*$', m.group(0), flags=re.M)
+    return new_license + ("\n\n" + "\n".join(kept) if kept else "")
+content = re.sub(pattern, replace_license, content, flags=re.DOTALL)
 
 # Fix structure diagrams
 content = re.sub(

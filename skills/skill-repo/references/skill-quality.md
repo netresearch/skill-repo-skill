@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # SKILL.md Quality Rules — Detail and Examples
 
@@ -30,7 +30,7 @@ Description bytes are the always-on tax; body bytes are the on-demand tax. Refer
 
 Size rules bound how MUCH a skill costs; this rubric bounds WHAT KIND of content earns that cost. Every passage in a SKILL.md body or reference file must provide at least one of six value categories:
 
-1. **Org/project-specific knowledge** — Netresearch conventions, internal tooling, URLs, field IDs, policy decisions. (`jira` custom-field IDs; the split-licensing model.) Organization-wide only: one customer's sites, domains or excludes are not category 1 and belong in that project's `AGENTS.md` (see "Shared skills carry generic examples" below).
+1. **Org/project-specific knowledge** — Lufox conventions, internal tooling, URLs, field IDs, policy decisions. (`jira` custom-field IDs; the split-licensing model.) Organization-wide only: one customer's sites, domains or excludes are not category 1 and belong in that project's `AGENTS.md` (see "Shared skills carry generic examples" below).
 2. **Version/ecosystem facts models get wrong** — post-training-cutoff changes, version-specific breaking changes, niche tool flags. (TYPO3 v14 `#108055` asset-concat removal; golangci-lint v2 config.)
 3. **Retro-born failure patterns** — symptom → cause → required behavior → verification, encoded from a real incident. (`github-project`: the auto-approve/Copilot race.)
 4. **Executable scripts/validators** — deterministic work shipped in `scripts/` or `checkpoints.yaml` instead of prose the model re-derives.
@@ -284,7 +284,7 @@ Word count translates to tokens at roughly 1.4× (English prose; code fences run
 
 **Adding to a body already near a tier or the line limit:** measure first (`wc -w` / `scripts/audit-skills.sh`), then land the addition in a single budgeted pass — put the detail in `references/` and add only a minimal pointer (one Critical Rule line or one reference-table row) to the body, and trim an equal number of words from the fattest existing lines (verbose reference-table descriptions are the usual give) in the same edit. Iterating one or two words at a time across repeated re-validations wastes cycles. Gotcha: `wc -w` counts a spaced slash (`a / b`) as three tokens, so slash-separating during a trim can *raise* the count — use commas (`a, b`).
 
-Empirical anchor: the Netresearch skill corpus (n=52) has p95 ≈ 994 words. WARN at 1,000 catches the actual outliers in our own work. Anthropic's longer skills (e.g., `writing-skills` at 3,193 words) FAIL under this rule — that's the honest signal: even shipped skills can have content moved out. We can't fix theirs; we hold ourselves to the rule.
+Empirical anchor: the Lufox skill corpus (n=52) has p95 ≈ 994 words. WARN at 1,000 catches the actual outliers in our own work. Anthropic's longer skills (e.g., `writing-skills` at 3,193 words) FAIL under this rule — that's the honest signal: even shipped skills can have content moved out. We can't fix theirs; we hold ourselves to the rule.
 
 - **Bloat signals**: body >3 KB, body >150 lines, single fenced code block >25 lines (long code examples are the primary lazy-load target).
 

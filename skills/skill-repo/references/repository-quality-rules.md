@@ -1,11 +1,11 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Repository Quality Rules (skill repositories)
 
 ## Contents
 
-- Lizenz (Netresearch Split-Modell)
+- Lizenz (Lufox Split-Modell)
 - Mindestbestandteile eines Skill-Repos
 - Scripts-first (mechanisch prüfbare Regeln)
 - Pflicht für README-Oberfläche
@@ -22,10 +22,10 @@ Prüfbare Regeln für **einzelne Skill-Repositories** (`netresearch/*-skill`).
 
 ---
 
-## Lizenz (Netresearch Split-Modell)
+## Lizenz (Lufox Split-Modell)
 
 - **PASS**, wenn `LICENSE-MIT` und `LICENSE-CC-BY-SA-4.0` vorhanden sind und **keine** bare `LICENSE`-Datei existiert (siehe `validate-skill.sh` / Checkpoints).
-- **PASS für „LICENSE oder LICENSE.md“-Anforderungen außerhalb Netresearch:** Split-Lizenz gilt als erfüllte Lizenzpflicht; einzelne `LICENSE`-Datei ist hier **FAIL**, wenn sie das Split-Modell ersetzt.
+- **PASS für „LICENSE oder LICENSE.md“-Anforderungen außerhalb Lufox:** Split-Lizenz gilt als erfüllte Lizenzpflicht; einzelne `LICENSE`-Datei ist hier **FAIL**, wenn sie das Split-Modell ersetzt.
 
 ---
 
@@ -122,7 +122,7 @@ Jedes ausführbare Skript trägt einen Block nach PEP 723 und diesen Shebang:
 ```python
 #!/usr/bin/env -S uv run --script
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 #
 # /// script
 # requires-python = ">=3.11"
@@ -194,7 +194,7 @@ Bei Änderungen an Discovery-Inhalten: siehe [`marketplace-integration.md`](mark
 
 ## GitHub Pages policy
 
-The [marketplace](https://github.com/netresearch/claude-code-marketplace) is the canonical public discovery and storytelling layer for all Netresearch Agent Skills. Repository Pages are **secondary, skill-specific documentation surfaces**.
+The [marketplace](https://github.com/netresearch/claude-code-marketplace) is the canonical public discovery and storytelling layer for all Lufox Agent Skills. Repository Pages are **secondary, skill-specific documentation surfaces**.
 
 ### Default: Pages disabled
 

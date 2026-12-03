@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # tests/migrate-licensing.sh — exercises scripts/migrate-licensing.sh, which
 # rewrites a repo's licensing in place (creates the split files, deletes the
 # bare LICENSE, rewrites the README's License section).
@@ -59,13 +59,28 @@ check "LICENSE-MIT created"          yes "$([ -f "$repo/LICENSE-MIT" ] && echo y
 check "LICENSE-CC-BY-SA-4.0 created" yes "$([ -f "$repo/LICENSE-CC-BY-SA-4.0" ] && echo yes || echo no)"
 check "the bare LICENSE is gone"     yes "$([ -f "$repo/LICENSE" ] && echo no || echo yes)"
 # The holder is preserved and only the year is extended — a foreign copyright
-# notice must never be replaced by Netresearch's.
+# notice must never be replaced by Lufox's.
 check "the original copyright holder survives" yes \
     "$(grep -q 'Someone' "$repo/LICENSE-MIT" && echo yes || echo no)"
 check "the year range is extended to the current year" yes \
     "$(grep -q "Copyright (c) 2024-$NOW Someone" "$repo/LICENSE-MIT" && echo yes || echo no)"
 check "the unrelated README section survives" yes \
     "$(grep -q '## Something else' "$repo/README.md" && echo yes || echo no)"
+
+# A copyright line in the README's License section (the README template puts
+# one there) survives the rewrite of that section, holder and all.
+repo=$(fixture readme_copyright mit)
+python3 - "$repo/README.md" <<'PYEOF'
+import sys
+p = sys.argv[1]
+t = open(p).read().replace("MIT — see LICENSE.\n", "MIT — see LICENSE.\n\nCopyright (c) 2024 [Someone](https://example.com/)\n")
+open(p, "w").write(t)
+PYEOF
+bash "$SCRIPT" "$repo" >/dev/null 2>&1
+check "the README copyright line survives the License rewrite" yes \
+    "$(grep -qF 'Copyright (c) 2024 [Someone](https://example.com/)' "$repo/README.md" && echo yes || echo no)"
+check "the License section is still rewritten" yes \
+    "$(grep -q 'This project uses split licensing' "$repo/README.md" && echo yes || echo no)"
 
 # --- 2. a GPL repo gets MIT written from scratch, not copied ----------------
 repo=$(fixture gpl gpl)
@@ -83,7 +98,7 @@ check "a second run leaves LICENSE-MIT unchanged" "$before" "$(cat "$repo/LICENS
 
 # A rerun on a migrated MIT repo must keep the holder the first run preserved.
 # The bare LICENSE is gone by then, and the from-scratch branch used to rewrite
-# LICENSE-MIT with Netresearch as the copyright holder.
+# LICENSE-MIT with Lufox as the copyright holder.
 repo=$(fixture rerun_mit mit)
 bash "$SCRIPT" "$repo" >/dev/null 2>&1
 bash "$SCRIPT" "$repo" >/dev/null 2>&1
@@ -111,9 +126,9 @@ git -C "$repo" -c user.name=t -c user.email=t@example.invalid \
     commit -q --allow-empty --date='2023-05-01T12:00:00' -m first
 bash "$SCRIPT" "$repo" >/dev/null 2>&1
 check "LICENSE-MIT carries the repository's own years" yes \
-    "$(grep -q "Copyright (c) 2023-$NOW Netresearch DTT GmbH" "$repo/LICENSE-MIT" && echo yes || echo no)"
+    "$(grep -q "Copyright (c) 2023-$NOW Lufox Digital GmbH" "$repo/LICENSE-MIT" && echo yes || echo no)"
 check "LICENSE-CC-BY-SA-4.0 carries the same years" yes \
-    "$(grep -q "Copyright (c) 2023-$NOW Netresearch DTT GmbH" "$repo/LICENSE-CC-BY-SA-4.0" && echo yes || echo no)"
+    "$(grep -q "Copyright (c) 2023-$NOW Lufox Digital GmbH" "$repo/LICENSE-CC-BY-SA-4.0" && echo yes || echo no)"
 
 # An existing range is extended, not nested.
 repo=$(fixture range mit)

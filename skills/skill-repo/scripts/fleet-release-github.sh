@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 #
 # fleet-release-github.sh — fleet release driver for the PUBLIC GitHub skill
 # repos (github.com/<org>, default netresearch).

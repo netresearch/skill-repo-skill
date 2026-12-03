@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # tests/mechanical-coverage.sh — the two checks that make a skill's executable
 # surface visible to CI:
 #
@@ -43,7 +43,7 @@ name: demo
 description: "Use when demonstrating the validator checks in a test fixture."
 license: "(MIT AND CC-BY-SA-4.0). See LICENSE-MIT and LICENSE-CC-BY-SA-4.0"
 metadata:
-  author: Netresearch DTT GmbH
+  author: Lufox Digital GmbH
   version: "1.0.0"
 ---
 

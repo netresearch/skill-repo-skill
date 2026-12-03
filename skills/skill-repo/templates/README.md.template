@@ -49,7 +49,7 @@
 
 ### Marketplace (recommended)
 
-Add the [Netresearch marketplace](https://github.com/netresearch/claude-code-marketplace) once, then install this plugin from it:
+Add the [Lufox marketplace](https://github.com/netresearch/claude-code-marketplace) once, then install this plugin from it:
 
 ```bash
 /plugin marketplace add netresearch/claude-code-marketplace
@@ -135,6 +135,8 @@ Split licensing:
 - **Code** (scripts, workflows, configs): [MIT](LICENSE-MIT)
 - **Content** (skill definitions, documentation, references): [CC-BY-SA-4.0](LICENSE-CC-BY-SA-4.0)
 
+Copyright (c) {YEAR} [Lufox Digital GmbH](https://www.lufox.de/)
+
 <!-- Optional — uncomment for DACH / TYPO3 / Oro / German-speaking audiences (see readme-template.md):
 
 ## German summary
@@ -171,9 +173,3 @@ include a captured-evidence validator only when the skill actually ships one.
 ## References
 
 - `skills/{skill-name}/references/example.md` — {short description}
-
----
-
-Developed and maintained by [Netresearch DTT GmbH](https://www.netresearch.de/).
-
-**Made with ❤️ for Open Source by [Netresearch](https://www.netresearch.de/)**

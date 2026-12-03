@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 #
 # sync-plugin-manifest.sh — project the portable Agent Plugins manifest
 # (./plugin.json) into the Claude Code manifest (.claude-plugin/plugin.json).

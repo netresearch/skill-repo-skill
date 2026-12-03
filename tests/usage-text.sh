@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # tests/usage-text.sh — the --help text of the shipped scripts.
 #
 # Four scripts print their usage by reading their own header comment, three of

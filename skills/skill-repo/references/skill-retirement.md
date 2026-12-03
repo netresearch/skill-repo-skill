@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Skill Retirement
 
@@ -14,7 +14,7 @@ Order matters — each step keeps the trail auditable and every action reversibl
 2. **Remove the marketplace entry.** MR/PR against the marketplace repo:
    delete the plugin entry from `marketplace.json` **and** the README skill
    table. Run the marketplace's own validator before committing
-   (`make validate` in the Netresearch internal marketplace).
+   (`make validate` in the Lufox internal marketplace).
 
 3. **Add a deprecation notice** at the top of the skill repo's README — name
    the successor and the tracking ticket. Push this **before** archiving:

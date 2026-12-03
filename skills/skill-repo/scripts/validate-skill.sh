@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
-# validate-skill.sh - Validate Netresearch skill repository structure
+# SPDX-FileCopyrightText: Lufox Digital GmbH
+# validate-skill.sh - Validate Lufox skill repository structure
 # Usage: ./validate-skill.sh [--license-model=split|declared] [repo-root-path]
 #
 # Checks: SKILL.md frontmatter, body line count, composer.json, plugin.json,
@@ -801,7 +801,7 @@ if git -C "$REPO_DIR" rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 # --- Organisation reusable workflows are called at @main ---
-# Netresearch reusables (netresearch/<repo>/.github/workflows/<name>.yml) are
+# First-party reusables (netresearch/<repo>/.github/workflows/<name>.yml) are
 # referenced at @main, never at a commit hash: they are maintained together with
 # their callers, and a hash freezes a caller on an old copy while Renovate opens
 # digest PRs for it. A hash pin of netresearch/.github's script-check.yml slipped
@@ -1089,14 +1089,18 @@ with open(sys.argv[1], 'r') as f:
 PYEOF
 )
     if [[ -z "$AUTHOR_URL" ]]; then
-        error "plugin.json author.url is missing or empty; it must be https://www.netresearch.de"
+        error "plugin.json author.url is missing or empty; it must be https://www.lufox.de or https://www.netresearch.de"
     else
         AUTHOR_URL_CLEAN="${AUTHOR_URL%/}"
-        if [[ "$AUTHOR_URL_CLEAN" == "https://www.netresearch.de" ]]; then
-            success "plugin.json author.url is correct"
-        else
-            error "plugin.json author.url must be https://www.netresearch.de (got: $AUTHOR_URL)"
-        fi
+        # Netresearch DTT GmbH was renamed Lufox Digital GmbH. Both URLs pass
+        # until every skill repository carries the new one; then the former
+        # one is dropped.
+        case "$AUTHOR_URL_CLEAN" in
+            https://www.lufox.de|https://www.netresearch.de)
+                success "plugin.json author.url is correct" ;;
+            *)
+                error "plugin.json author.url must be https://www.lufox.de or https://www.netresearch.de (got: $AUTHOR_URL)" ;;
+        esac
     fi
 else
     error ".claude-plugin/plugin.json not found"
@@ -1261,10 +1265,11 @@ README_REQUIRED_HEADINGS=(
 )
 
 if [[ -f "$REPO_DIR/README.md" ]]; then
-    if grep -q "Netresearch" "$REPO_DIR/README.md"; then
-        success "README.md contains Netresearch reference"
+    # Either company name passes while the fleet moves from Netresearch to Lufox.
+    if grep -qE "Lufox|Netresearch" "$REPO_DIR/README.md"; then
+        success "README.md names the company (Lufox or Netresearch)"
     else
-        warning "README.md should contain Netresearch credits"
+        warning "README.md should contain Lufox credits"
     fi
 
     for heading in "${README_REQUIRED_HEADINGS[@]}"; do
