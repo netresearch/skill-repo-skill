@@ -1267,7 +1267,7 @@ README_REQUIRED_HEADINGS=(
 if [[ -f "$REPO_DIR/README.md" ]]; then
     # Either company name passes while the fleet moves from Netresearch to Lufox.
     if grep -qE "Lufox|Netresearch" "$REPO_DIR/README.md"; then
-        success "README.md contains a Lufox reference"
+        success "README.md names the company (Lufox or Netresearch)"
     else
         warning "README.md should contain Lufox credits"
     fi

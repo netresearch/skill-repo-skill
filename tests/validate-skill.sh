@@ -926,7 +926,7 @@ readme_brand_case() {
     rm -rf "$dir"; mkdir -p "$dir"
     printf '%b' "$body" > "$dir/README.md"
     out="$(bash "$VALIDATOR" "$dir" 2>&1)"
-    if grep -qF 'README.md contains a Lufox reference' <<<"$out"; then
+    if grep -qF 'README.md names the company (Lufox or Netresearch)' <<<"$out"; then
         got=ok
     elif grep -qF 'README.md should contain Lufox credits' <<<"$out"; then
         got=warn
