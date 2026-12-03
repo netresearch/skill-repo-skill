@@ -49,7 +49,7 @@ if [[ -f "$REPO_DIR/LICENSE" ]]; then
         cat > "$REPO_DIR/LICENSE-MIT" << MITEOF
 MIT License
 
-Copyright (c) $YEAR Netresearch DTT GmbH
+Copyright (c) $YEAR Lufox Digital GmbH
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -94,14 +94,14 @@ PYEOF
     git -C "$REPO_DIR" rm -f LICENSE 2>/dev/null || rm -f "$REPO_DIR/LICENSE"
 elif [[ -f "$REPO_DIR/LICENSE-MIT" ]]; then
     # Already migrated. Writing it again from scratch would replace a copyright
-    # holder the first run deliberately preserved with Netresearch's.
+    # holder the first run deliberately preserved with Lufox's.
     echo "INFO: LICENSE-MIT already exists — leaving it untouched"
 else
     echo "INFO: No LICENSE found — creating LICENSE-MIT from scratch"
     cat > "$REPO_DIR/LICENSE-MIT" << MITEOF
 MIT License
 
-Copyright (c) $YEAR Netresearch DTT GmbH
+Copyright (c) $YEAR Lufox Digital GmbH
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -127,7 +127,7 @@ fi
 cat > "$REPO_DIR/LICENSE-CC-BY-SA-4.0" << CCEOF
 Creative Commons Attribution-ShareAlike 4.0 International
 
-Copyright (c) $YEAR Netresearch DTT GmbH
+Copyright (c) $YEAR Lufox Digital GmbH
 
 This work is licensed under the Creative Commons Attribution-ShareAlike 4.0
 International License. To view a copy of this license, visit

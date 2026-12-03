@@ -40,9 +40,9 @@ Add `composer.json` to ALL skills **EXCEPT** those explicitly targeting non-PHP 
   "license": "(MIT AND CC-BY-SA-4.0)",
   "authors": [
     {
-      "name": "Netresearch DTT GmbH",
+      "name": "Lufox Digital GmbH",
       "email": "plugins@netresearch.de",
-      "homepage": "https://www.netresearch.de/",
+      "homepage": "https://www.lufox.de/",
       "role": "Manufacturer"
     }
   ],

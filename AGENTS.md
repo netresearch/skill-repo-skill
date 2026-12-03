@@ -58,7 +58,7 @@ Required files: `LICENSE-MIT` and `LICENSE-CC-BY-SA-4.0` (not a single `LICENSE`
 
 SPDX expression in `composer.json` and `plugin.json`: `(MIT AND CC-BY-SA-4.0)`
 
-Copyright entity: `Netresearch DTT GmbH`
+Copyright entity: `Lufox Digital GmbH` (formerly Netresearch DTT GmbH)
 
 ### SKILL.md Format
 

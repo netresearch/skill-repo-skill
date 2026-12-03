@@ -1,5 +1,5 @@
 # .github/workflows/release.yml
-# Release workflow for Netresearch skills
+# Release workflow for Lufox skills
 # Packages only skill-relevant files, excludes dev/CI files
 
 name: Release

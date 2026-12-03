@@ -59,7 +59,7 @@ check "LICENSE-MIT created"          yes "$([ -f "$repo/LICENSE-MIT" ] && echo y
 check "LICENSE-CC-BY-SA-4.0 created" yes "$([ -f "$repo/LICENSE-CC-BY-SA-4.0" ] && echo yes || echo no)"
 check "the bare LICENSE is gone"     yes "$([ -f "$repo/LICENSE" ] && echo no || echo yes)"
 # The holder is preserved and only the year is extended — a foreign copyright
-# notice must never be replaced by Netresearch's.
+# notice must never be replaced by Lufox's.
 check "the original copyright holder survives" yes \
     "$(grep -q 'Someone' "$repo/LICENSE-MIT" && echo yes || echo no)"
 check "the year range is extended to the current year" yes \
@@ -83,7 +83,7 @@ check "a second run leaves LICENSE-MIT unchanged" "$before" "$(cat "$repo/LICENS
 
 # A rerun on a migrated MIT repo must keep the holder the first run preserved.
 # The bare LICENSE is gone by then, and the from-scratch branch used to rewrite
-# LICENSE-MIT with Netresearch as the copyright holder.
+# LICENSE-MIT with Lufox as the copyright holder.
 repo=$(fixture rerun_mit mit)
 bash "$SCRIPT" "$repo" >/dev/null 2>&1
 bash "$SCRIPT" "$repo" >/dev/null 2>&1
@@ -111,9 +111,9 @@ git -C "$repo" -c user.name=t -c user.email=t@example.invalid \
     commit -q --allow-empty --date='2023-05-01T12:00:00' -m first
 bash "$SCRIPT" "$repo" >/dev/null 2>&1
 check "LICENSE-MIT carries the repository's own years" yes \
-    "$(grep -q "Copyright (c) 2023-$NOW Netresearch DTT GmbH" "$repo/LICENSE-MIT" && echo yes || echo no)"
+    "$(grep -q "Copyright (c) 2023-$NOW Lufox Digital GmbH" "$repo/LICENSE-MIT" && echo yes || echo no)"
 check "LICENSE-CC-BY-SA-4.0 carries the same years" yes \
-    "$(grep -q "Copyright (c) 2023-$NOW Netresearch DTT GmbH" "$repo/LICENSE-CC-BY-SA-4.0" && echo yes || echo no)"
+    "$(grep -q "Copyright (c) 2023-$NOW Lufox Digital GmbH" "$repo/LICENSE-CC-BY-SA-4.0" && echo yes || echo no)"
 
 # An existing range is extended, not nested.
 repo=$(fixture range mit)
