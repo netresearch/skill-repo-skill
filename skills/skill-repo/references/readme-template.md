@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
-# README structure for Netresearch skill repositories
+# README structure for Lufox skill repositories
 
 Human-facing documentation for a skill repo. **Marketplace** pages may summarize this content but must not become the only place where these facts exist.
 
@@ -40,7 +40,7 @@ Use **exact** level-2 headings so agents can grep them:
 - `## Context requirements`
 - `## Example prompts` — **minimum three** fenced or bulleted realistic prompts (distinct scenarios).
 - `## Related skills` — slugs/URLs **or** explicit `none (justified: …)`.
-- `## Installation` — must include the Netresearch marketplace path, **both** lines (`/plugin marketplace add netresearch/claude-code-marketplace` followed by `/plugin install {plugin-name}@netresearch-claude-code-marketplace`), **or** a pointer to the org-standard install doc. The `marketplace add` target is always the catalog repo — never the skill's own repo, which has no `marketplace.json` and fails.
+- `## Installation` — must include the Lufox marketplace path, **both** lines (`/plugin marketplace add netresearch/claude-code-marketplace` followed by `/plugin install {plugin-name}@netresearch-claude-code-marketplace`), **or** a pointer to the org-standard install doc. The `marketplace add` target is always the catalog repo — never the skill's own repo, which has no `marketplace.json` and fails.
 - `## Contributing`
 - `## License`
 

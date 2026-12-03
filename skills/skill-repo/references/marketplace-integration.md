@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Marketplace Integration
 
-How skills are synced to the Netresearch Claude Code Marketplace.
+How skills are synced to the Lufox Claude Code Marketplace.
 
 ## Separation from skill-repo rules
 

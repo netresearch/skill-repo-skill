@@ -2,10 +2,10 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "skill-repo",
   "version": "4.4.0",
-  "description": "Guide for structuring Netresearch skill repositories",
+  "description": "Guide for structuring Lufox skill repositories",
   "author": {
-    "name": "Netresearch DTT GmbH",
-    "url": "https://www.netresearch.de"
+    "name": "Lufox Digital GmbH",
+    "url": "https://www.lufox.de"
   },
   "repository": "https://github.com/netresearch/skill-repo-skill",
   "license": "(MIT AND CC-BY-SA-4.0)"

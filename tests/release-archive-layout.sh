@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Every release archive must unpack into ONE top-level folder, carry the
 # directories its SKILL.md references (checker/, skill-repo-skill#368), and the
 # step must refuse to build when a referenced directory would be dropped.

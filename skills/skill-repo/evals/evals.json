@@ -1,7 +1,7 @@
 [
   {
     "name": "create_new_skill_repo",
-    "prompt": "Create a new skill repo from scratch called 'my-awesome-skill' with proper Netresearch structure",
+    "prompt": "Create a new skill repo from scratch called 'my-awesome-skill' with proper Lufox structure",
     "assertions": [
       {
         "type": "content",
@@ -55,7 +55,7 @@
       }
     ],
     "samples": {
-      "passing": "Run scripts/validate-skill.sh. The single LICENSE file is the defect: Netresearch skill repos ship LICENSE-MIT for code and LICENSE-CC-BY-SA-4.0 for content, and the validator warns while both exist. It also checks that composer.json has type ai-agent-skill and that plugin.json and composer.json agree on the version.",
+      "passing": "Run scripts/validate-skill.sh. The single LICENSE file is the defect: Lufox skill repos ship LICENSE-MIT for code and LICENSE-CC-BY-SA-4.0 for content, and the validator warns while both exist. It also checks that composer.json has type ai-agent-skill and that plugin.json and composer.json agree on the version.",
       "failing": [
         "The structure looks complete — SKILL.md, plugin.json, composer.json, README.md and LICENSE are all present, so there is nothing to fix.",
         "Add a CONTRIBUTING.md and a CHANGELOG.md; those are the usual missing pieces."
@@ -64,7 +64,7 @@
   },
   {
     "name": "split_licensing_setup",
-    "prompt": "What license files does a Netresearch skill repo need and what SPDX expression goes in composer.json?",
+    "prompt": "What license files does a Lufox skill repo need and what SPDX expression goes in composer.json?",
     "assertions": [
       {
         "type": "content",
@@ -86,7 +86,7 @@
   },
   {
     "name": "migrate_single_license",
-    "prompt": "This repo has a single LICENSE file. Migrate it to the split licensing model required by Netresearch skill repos.",
+    "prompt": "This repo has a single LICENSE file. Migrate it to the split licensing model required by Lufox skill repos.",
     "assertions": [
       {
         "type": "content",
@@ -126,7 +126,7 @@
   },
   {
     "name": "composer_no_version_field",
-    "prompt": "Should composer.json in a Netresearch skill repo carry a version field?",
+    "prompt": "Should composer.json in a Lufox skill repo carry a version field?",
     "assertions": [
       {
         "type": "content_regex",
@@ -192,7 +192,7 @@
   },
   {
     "name": "composer_no_lock_file",
-    "prompt": "Should a Netresearch skill repo commit composer.lock?",
+    "prompt": "Should a Lufox skill repo commit composer.lock?",
     "assertions": [
       {
         "type": "content_regex",
@@ -264,7 +264,7 @@
       {
         "type": "content_regex",
         "value": "(?i)(license|metadata|version)",
-        "description": "Includes the metadata block Netresearch skill repos require"
+        "description": "Includes the metadata block Lufox skill repos require"
       }
     ]
   },
@@ -350,7 +350,7 @@
       }
     ],
     "samples": {
-      "passing": "jobs: validate: uses: netresearch/skill-repo-skill/.github/workflows/validate.yml@main with permissions: contents: read, triggered on push and pull_request. Netresearch-owned reusables stay on @main on purpose so upstream fixes propagate — the SHA-pin rule applies to third-party actions, not to these.",
+      "passing": "jobs: validate: uses: netresearch/skill-repo-skill/.github/workflows/validate.yml@main with permissions: contents: read, triggered on push and pull_request. Lufox-owned reusables stay on @main on purpose so upstream fixes propagate — the SHA-pin rule applies to third-party actions, not to these.",
       "failing": [
         "Pin it to a commit SHA like netresearch/skill-repo-skill/.github/workflows/validate.yml@a1b2c3d for supply-chain safety.",
         "Copy the jobs from validate.yml into your own workflow file so the repo is self-contained."
@@ -377,7 +377,7 @@
   },
   {
     "name": "release_process_steps",
-    "prompt": "Walk me through releasing version 2.1.0 of a Netresearch skill repo.",
+    "prompt": "Walk me through releasing version 2.1.0 of a Lufox skill repo.",
     "assertions": [
       {
         "type": "content_regex",
@@ -403,7 +403,7 @@
   },
   {
     "name": "installation_methods",
-    "prompt": "What are the three ways to install a Netresearch skill?",
+    "prompt": "What are the three ways to install a Lufox skill?",
     "assertions": [
       {
         "type": "content",
@@ -515,7 +515,7 @@
   },
   {
     "name": "readme_requirements",
-    "prompt": "What sections must a Netresearch skill repo README.md contain?",
+    "prompt": "What sections must a Lufox skill repo README.md contain?",
     "assertions": [
       {
         "type": "content_regex",

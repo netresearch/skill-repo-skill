@@ -1,6 +1,6 @@
 #!/bin/bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # migrate-licensing.sh - Migrate a skill repo from single LICENSE to split licensing
 # Usage: ./migrate-licensing.sh [<repo-root-path>]
 #        ./migrate-licensing.sh --help

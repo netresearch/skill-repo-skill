@@ -1,19 +1,19 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Skill Repository Structure Guide
 
-A Claude Code skill for standardizing Netresearch skill repository layout, distribution channels, packaging, and validation.
+A Claude Code skill for standardizing Lufox skill repository layout, distribution channels, packaging, and validation.
 
 ## What this skill solves
 
-Netresearch maintains many agent skills; without a shared layout, packaging and CI drift across repositories. This skill defines **one standard repo shape**, reusable workflows, split licensing, and validation scripts so new and existing skills stay consistent and shippable via marketplace, Composer, npm, and releases.
+Lufox maintains many agent skills; without a shared layout, packaging and CI drift across repositories. This skill defines **one standard repo shape**, reusable workflows, split licensing, and validation scripts so new and existing skills stay consistent and shippable via marketplace, Composer, npm, and releases.
 
 It extends Anthropic-style single-file skills with **repository-level** conventions (not a replacement for Anthropic’s skill-creator — see comparison below).
 
 ## Why this is a skill (model delta)
 
-- **Value categories:** org/project-specific knowledge (Netresearch repo shape, split licensing, composer type `ai-agent-skill`) and executable scripts/validators (`validate-skill.sh`, `checkpoints.yaml`).
+- **Value categories:** org/project-specific knowledge (Lufox repo shape, split licensing, composer type `ai-agent-skill`) and executable scripts/validators (`validate-skill.sh`, `checkpoints.yaml`).
 - **Without the skill:** the model invents a plausible generic repo layout — single `LICENSE`, no `plugin.json`, `composer.json` without the `ai-agent-skill` type — that fails `validate-skill.sh` and org CI.
 - **Eval evidence:** `validate_skill_repo_structure` and `readme_requirements` in [`skills/skill-repo/evals/evals.json`](skills/skill-repo/evals/evals.json).
 
@@ -32,7 +32,7 @@ This is an **Agent Skill** following the [open standard](https://agentskills.io)
 
 ## Use when
 
-- Creating or bootstrapping a **Netresearch-style skill repository**
+- Creating or bootstrapping a **Lufox-style skill repository**
 - Standardizing layout, `composer.json`, `plugin.json` / `.claude-plugin/plugin.json`, or release workflows
 - Wiring **reusable CI** from `netresearch/skill-repo-skill`
 - Fixing **validation errors** from `validate-skill.sh` or marketplace packaging
@@ -48,13 +48,13 @@ This is an **Agent Skill** following the [open standard](https://agentskills.io)
 ## Context requirements
 
 - **Validation script**: `bash` 4.3+ and `python3` (3.11+) on PATH when running `validate-skill.sh` (JSON checks use Python, not `jq`)
-- **Target repos**: GitHub-hosted Netresearch skill repos using split licensing and Composer type `ai-agent-skill`
+- **Target repos**: GitHub-hosted Lufox skill repos using split licensing and Composer type `ai-agent-skill`
 - **CI**: consuming repos call reusable workflows from this repository (`validate.yml`, `release.yml`, …)
 
 ## Example prompts
 
 ```
-"Scaffold a new Netresearch skill repository from the templates in skill-repo-skill."
+"Scaffold a new Lufox skill repository from the templates in skill-repo-skill."
 "Why does validate-skill.sh fail on my SKILL.md frontmatter?"
 "Add composer.json and plugin.json for our new skill repo matching netresearch conventions."
 "Wire our repo to use netresearch/skill-repo-skill validate.yml on every PR."
@@ -70,7 +70,7 @@ This is an **Agent Skill** following the [open standard](https://agentskills.io)
 
 ### Marketplace (recommended)
 
-Add the [Netresearch marketplace](https://github.com/netresearch/claude-code-marketplace) once, then install this plugin from it:
+Add the [Lufox marketplace](https://github.com/netresearch/claude-code-marketplace) once, then install this plugin from it:
 
 ```bash
 /plugin marketplace add netresearch/claude-code-marketplace
@@ -133,7 +133,7 @@ Requires [@netresearch/agent-skill-coordinator](https://github.com/netresearch/n
 
 ### Standard skill repository (concept)
 
-The layout for a Netresearch skill repository (one or more skills per repo):
+The layout for a Lufox skill repository (one or more skills per repo):
 
 ```
 {name}-skill/
@@ -177,7 +177,7 @@ The layout for a Netresearch skill repository (one or more skills per repo):
 
 ### This repository (`skill-repo-skill`)
 
-This repo **dogfoods** the layout and hosts reusable CI workflows for other Netresearch skill repos:
+This repo **dogfoods** the layout and hosts reusable CI workflows for other Lufox skill repos:
 
 ```
 skill-repo-skill/
@@ -271,7 +271,7 @@ In CI, every push to `main` and every pull request runs Skill Tests (`tests-call
 
 ### Governance and policies
 
-This repository follows the Netresearch organisation policies:
+This repository follows the Lufox organisation policies:
 
 - [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and disputes resolved, and continuity.
 - [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
@@ -292,10 +292,4 @@ This project uses split licensing:
 
 See the individual license files for full terms.
 
-## Credits
-
-Developed and maintained by [Netresearch DTT GmbH](https://www.netresearch.de/).
-
----
-
-**Made with ❤️ for Open Source by [Netresearch](https://www.netresearch.de/)**
+Copyright (c) 2025-2026 [Lufox Digital GmbH](https://www.lufox.de/)

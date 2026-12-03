@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # tests/roll-changelog.sh — exercises skills/skill-repo/scripts/roll-changelog.py.
 #
 # The seven released-heading shapes documented in release-discipline.md each get
