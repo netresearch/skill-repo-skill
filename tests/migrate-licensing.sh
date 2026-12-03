@@ -176,6 +176,48 @@ check "the generated copy is regenerated to match" '(MIT AND CC-BY-SA-4.0)' \
 check "the root plugin.json keeps its 2-space indent" yes \
     "$(grep -q '^  "name"' "$repo/plugin.json" && echo yes || echo no)"
 
+# --- 7. the README template's commented block survives (issue #494) --------
+# The template ends its License section with a commented-out "## German
+# summary" block. The rewrite used to stop at that heading inside the comment,
+# delete the opening "<!--" line and leave a stray "-->" behind.
+TEMPLATE="$(cd "$HERE/.." && pwd)/skills/skill-repo/templates/README.md.template"
+contains() { # contains <file> <text>: yes when <text> occurs in <file> verbatim
+    python3 -c 'import sys; print("yes" if sys.argv[2] in open(sys.argv[1]).read() else "no")' "$1" "$2"
+}
+comment_block() { # the template's comment block, from "<!-- Optional" to "-->"
+    python3 - "$1" <<'PYEOF'
+import re, sys
+m = re.search(r"<!-- Optional.*?-->", open(sys.argv[1]).read(), re.S)
+print(m.group(0) if m else "MISSING")
+PYEOF
+}
+repo=$(fixture template mit)
+cp "$TEMPLATE" "$repo/README.md"
+bash "$SCRIPT" "$repo" >/dev/null 2>&1
+check "the template run exits cleanly" 0 "$?"
+check "the template's comment block is unchanged" "$(comment_block "$TEMPLATE")" "$(comment_block "$repo/README.md")"
+check "every <!-- in the template README is still closed" "$(grep -c -- '<!--' "$TEMPLATE")/$(grep -c -- '-->' "$TEMPLATE")" \
+    "$(grep -c -- '<!--' "$repo/README.md")/$(grep -c -- '-->' "$repo/README.md")"
+check "the template's License section is rewritten" yes \
+    "$(grep -q 'This project uses split licensing' "$repo/README.md" && echo yes || echo no)"
+check "the template's copyright line survives" yes \
+    "$(grep -qF 'Copyright (c) {YEAR} [Lufox Digital GmbH](https://www.lufox.de/)' "$repo/README.md" && echo yes || echo no)"
+check "the heading after the template's License section keeps its blank line" yes \
+    "$(contains "$repo/README.md" $'-->\n\n## Repository layout')"
+
+# Step 5 rewrites any README, so a rerun on a migrated repository goes through
+# the same rewrite and must leave the README as the first run wrote it.
+first=$(cat "$repo/README.md")
+bash "$SCRIPT" "$repo" >/dev/null 2>&1
+check "a rerun leaves the template README unchanged" "$first" "$(cat "$repo/README.md")"
+
+# Without a comment block the section still ends at the next heading, and the
+# blank line before that heading stays.
+repo=$(fixture blank_line mit)
+bash "$SCRIPT" "$repo" >/dev/null 2>&1
+check "the heading after the License section keeps its blank line" yes \
+    "$(contains "$repo/README.md" $'full terms.\n\n## Something else')"
+
 echo
 if [ "$fail" -eq 0 ]; then
     echo "All migrate-licensing tests passed"
