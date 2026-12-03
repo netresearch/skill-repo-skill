@@ -210,9 +210,15 @@ This project uses split licensing:
 
 See the individual license files for full terms."""
 
-# Match ## License section until next ## heading or --- or end of file
+# Match ## License section until next ## heading or --- or end of file.
+# A copyright line already in the section (the README template puts one
+# there) is kept below the new text: the holder is the repository's, as in
+# LICENSE-MIT, and the script must not drop or replace it.
 pattern = r'## License\n.*?(?=\n## |\n---|\Z)'
-content = re.sub(pattern, new_license, content, flags=re.DOTALL)
+def replace_license(m):
+    kept = re.findall(r'^Copyright \(c\) .*$', m.group(0), flags=re.M)
+    return new_license + ("\n\n" + "\n".join(kept) if kept else "")
+content = re.sub(pattern, replace_license, content, flags=re.DOTALL)
 
 # Fix structure diagrams
 content = re.sub(

@@ -67,6 +67,21 @@ check "the year range is extended to the current year" yes \
 check "the unrelated README section survives" yes \
     "$(grep -q '## Something else' "$repo/README.md" && echo yes || echo no)"
 
+# A copyright line in the README's License section (the README template puts
+# one there) survives the rewrite of that section, holder and all.
+repo=$(fixture readme_copyright mit)
+python3 - "$repo/README.md" <<'PYEOF'
+import sys
+p = sys.argv[1]
+t = open(p).read().replace("MIT — see LICENSE.\n", "MIT — see LICENSE.\n\nCopyright (c) 2024 [Someone](https://example.com/)\n")
+open(p, "w").write(t)
+PYEOF
+bash "$SCRIPT" "$repo" >/dev/null 2>&1
+check "the README copyright line survives the License rewrite" yes \
+    "$(grep -qF 'Copyright (c) 2024 [Someone](https://example.com/)' "$repo/README.md" && echo yes || echo no)"
+check "the License section is still rewritten" yes \
+    "$(grep -q 'This project uses split licensing' "$repo/README.md" && echo yes || echo no)"
+
 # --- 2. a GPL repo gets MIT written from scratch, not copied ----------------
 repo=$(fixture gpl gpl)
 bash "$SCRIPT" "$repo" >/dev/null 2>&1
