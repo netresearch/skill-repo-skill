@@ -218,6 +218,30 @@ bash "$SCRIPT" "$repo" >/dev/null 2>&1
 check "the heading after the License section keeps its blank line" yes \
     "$(contains "$repo/README.md" $'full terms.\n\n## Something else')"
 
+# The README keeps its final newline when the License section is the last one.
+repo=$(fixture last_section mit)
+printf '# Demo\n\n## License\n\nMIT — see LICENSE.\n' > "$repo/README.md"
+bash "$SCRIPT" "$repo" >/dev/null 2>&1
+check "a README ending in the License section keeps its final newline" yes \
+    "$(contains "$repo/README.md" $'full terms.\n')"
+
+# Every License section is rewritten, each from its own text: the second one is
+# replaced first, so the offsets of the first stay valid.
+repo=$(fixture two_sections mit)
+printf '# Demo\n\n## License\n\nCopyright (c) 2020 First\n\n## Usage\n\nText.\n\n## License\n\nCopyright (c) 2021 Second\n\n## End\n' > "$repo/README.md"
+bash "$SCRIPT" "$repo" >/dev/null 2>&1
+check "both License sections are rewritten" 2 "$(grep -c 'This project uses split licensing' "$repo/README.md")"
+check "each License section keeps its own copyright line" yes \
+    "$(contains "$repo/README.md" $'full terms.\n\nCopyright (c) 2020 First\n\n## Usage\n\nText.\n\n## License\n\nThis project')"
+
+# A comment on the copyright line is kept, and no trailing blanks are left where
+# it stood.
+repo=$(fixture inline_comment mit)
+printf '# Demo\n\n## License\n\nCopyright (c) 2024 Foo <!-- bump yearly -->\n\n## End\n' > "$repo/README.md"
+bash "$SCRIPT" "$repo" >/dev/null 2>&1
+check "a copyright line with an inline comment has no trailing blanks" yes \
+    "$(contains "$repo/README.md" $'Copyright (c) 2024 Foo\n\n<!-- bump yearly -->\n\n## End')"
+
 echo
 if [ "$fail" -eq 0 ]; then
     echo "All migrate-licensing tests passed"

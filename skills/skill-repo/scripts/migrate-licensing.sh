@@ -225,7 +225,7 @@ comment = re.compile(r'<!--.*?-->', re.DOTALL)
 masked = comment.sub(lambda c: re.sub(r'[^\n]', ' ', c.group(0)), content)
 def replace_license(start, end):
     section = content[start:end]
-    kept = re.findall(r'^Copyright \(c\) .*$', masked[start:end], flags=re.M)
+    kept = [k.rstrip() for k in re.findall(r'^Copyright \(c\) .*$', masked[start:end], flags=re.M)]
     comments = comment.findall(section)
     trailing = section[len(section.rstrip()):]
     return (new_license
