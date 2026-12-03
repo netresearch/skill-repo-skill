@@ -182,10 +182,12 @@ check "the root plugin.json keeps its 2-space indent" yes \
 # delete the opening "<!--" line and leave a stray "-->" behind.
 TEMPLATE="$(cd "$HERE/.." && pwd)/skills/skill-repo/templates/README.md.template"
 contains() { # contains <file> <text>: yes when <text> occurs in <file> verbatim
-    python3 -c 'import sys; print("yes" if sys.argv[2] in open(sys.argv[1]).read() else "no")' "$1" "$2"
+    local path="$1" text="$2"
+    python3 -c 'import sys; print("yes" if sys.argv[2] in open(sys.argv[1]).read() else "no")' "$path" "$text"
 }
 comment_block() { # the template's comment block, from "<!-- Optional" to "-->"
-    python3 - "$1" <<'PYEOF'
+    local path="$1"
+    python3 - "$path" <<'PYEOF'
 import re, sys
 m = re.search(r"<!-- Optional.*?-->", open(sys.argv[1]).read(), re.S)
 print(m.group(0) if m else "MISSING")
