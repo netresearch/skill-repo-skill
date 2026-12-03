@@ -36,7 +36,7 @@ There is no sync job. The scheduled `sync-skills.yml` workflow, `.sync-config.js
 | `source` | the skill repository | never changes unless the repository moves |
 | `description` | written for the catalogue, usually shorter than `plugin.json`'s | **hand edit** in a marketplace PR |
 | `category`, `value_type` | marketplace taxonomy (`AGENTS.md` there) | hand edit |
-| plugin content and version | the skill repository | read at install or update time, nothing to do |
+| plugin content and version | the skill repository | a release with a raised `plugin.json` version (see [`release-discipline.md`](release-discipline.md)); clients detect updates by that version |
 
 Other marketplace surfaces with per-skill text, also maintained in the marketplace repository:
 
@@ -54,6 +54,8 @@ A change in the skill repository does not reach the catalogue on its own. In the
 4. If the site shows the text (landing cards, German copy in `site/src/_data/descriptions_de.json`, social images), follow `site/AGENTS.md`; landing changes need refreshed visual baselines from CI.
 
 The same applies to a renamed company or brand in descriptions: edit every affected entry by hand.
+
+A changed plugin **name** is more than a text edit. The catalogue `name` is the install identifier (`/plugin install <name>@netresearch-claude-code-marketplace`), so renaming it breaks existing installs and documented install commands. The Codex catalogue needs its entry name to match the plugin manifest; `scripts/sync-codex-marketplace.sh` keeps a small alias map (`codex_name`) for entries whose catalogue name differs from the manifest name. Change the catalogue name, the alias map and the README row together, and announce the new install command.
 
 ## Adding a skill to the marketplace
 
@@ -108,4 +110,4 @@ skills-directory route.
 
 ### Outdated content or version
 
-The client reads plugin content and version from the skill repository; update the plugin on the client. Only the catalogue fields (description, category, value type) live in the marketplace and need a marketplace PR.
+The client reads plugin content and version from the skill repository. First confirm that the skill repository released the change with a raised `.claude-plugin/plugin.json` version; then update the plugin on the client. Only the catalogue fields (description, category, value type) live in the marketplace and need a marketplace PR.
