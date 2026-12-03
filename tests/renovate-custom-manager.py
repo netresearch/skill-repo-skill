@@ -33,8 +33,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-#: (label, command line, expected currentValue or None)
-CASES: list[tuple[str, str, str | None]] = [
+#: (label, command line or None for a bare one, expected currentValue or None)
+CASES: list[tuple[str, str | None, str | None]] = [
     ("plain uvx", "uvx ruff@0.16.0 check .", "0.16.0"),
     ("boolean flag", "uvx --no-build ruff@0.16.0 check .", "0.16.0"),
     ("flag with value", "uvx --no-build --python 3.14 ruff@0.16.8 check .", "0.16.8"),

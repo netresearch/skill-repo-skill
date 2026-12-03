@@ -97,7 +97,7 @@ The `release.yml` workflow triggers on `v*` tags, validates that the tag matches
 - YAML lint (provides default config if repo has none)
 - Validates `plugin.json` version format
 - ShellCheck on all `*.sh` files
-- Python lint via `ruff` on all `*.py` files
+- Python lint via `ruff` (check and format) and the `ty` type checker on all `*.py` files
 - Validates checkpoint YAML schemas
 
 **auto-merge for dependency PRs** -- lives in the org-level `lufox-digital/.github` repo, not here. Skill repos call it with `uses: lufox-digital/.github/.github/workflows/auto-merge-deps.yml@main`:

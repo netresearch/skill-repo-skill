@@ -315,6 +315,12 @@ jobs:
           echo "=== ruff format ==="
           # renovate: datasource=pypi depName=ruff
           uvx --no-build ruff@0.17.6 format --check --extend-exclude .skill-repo-tools .
+          echo "=== ty check ==="
+          # Unpinned on purpose, unlike ruff above: linters and dev tooling run
+          # their newest release, and a release that turns this red is fixed
+          # in the calling repository, not pinned away. --exclude keeps the
+          # vendored tools checkout out of the consumer's type check.
+          uvx --no-build ty check --output-format github --exclude .skill-repo-tools .
 
       - name: Validate checkpoint schemas
         run: |

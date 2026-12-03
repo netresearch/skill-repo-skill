@@ -22,6 +22,7 @@ import datetime
 import json
 import pathlib
 import sys
+from typing import Any
 
 
 def contained_json_path(raw: str, must_exist: bool) -> pathlib.Path:
@@ -77,7 +78,7 @@ def main() -> int:
     without_rate = round(combined["without"] / checks, 4)
     with_rate = round(combined["with"] / checks, 4)
 
-    entry = next(
+    entry: dict[str, Any] | None = next(
         (
             s
             for s in data["skills"]

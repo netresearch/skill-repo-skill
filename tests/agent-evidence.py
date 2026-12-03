@@ -17,6 +17,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 
 sys.dont_write_bytecode = True
 SCRIPT = (
@@ -24,6 +25,8 @@ SCRIPT = (
     / "skills/skill-repo/scripts/validate-agent-evidence.py"
 )
 SPEC = importlib.util.spec_from_file_location("agent_evidence", SCRIPT)
+if SPEC is None or SPEC.loader is None:
+    raise ImportError(f"cannot load {SCRIPT}")
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
@@ -36,7 +39,8 @@ class EvidenceTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        self.trace = {
+        # Any: the tests rewrite nested fields with values of other types.
+        self.trace: dict[str, Any] = {
             "steps": [
                 {
                     "source": "agent",
@@ -62,7 +66,7 @@ class EvidenceTests(unittest.TestCase):
                 }
             ]
         }
-        self.record = {
+        self.record: dict[str, Any] = {
             "schema_version": 1,
             "evaluation": "task",
             "run_id": "r1",
@@ -734,7 +738,7 @@ class EvidenceTests(unittest.TestCase):
 
     def test_claude_stream_json_records_calls_not_printed_text(self):
         """Claude stream json records calls not printed text."""
-        events = [
+        events: list[dict[str, Any]] = [
             {
                 "type": "assistant",
                 "message": {
