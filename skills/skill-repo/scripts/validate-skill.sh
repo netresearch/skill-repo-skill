@@ -1089,14 +1089,18 @@ with open(sys.argv[1], 'r') as f:
 PYEOF
 )
     if [[ -z "$AUTHOR_URL" ]]; then
-        error "plugin.json author.url is missing or empty; it must be https://www.netresearch.de"
+        error "plugin.json author.url is missing or empty; it must be https://www.lufox.de or https://www.netresearch.de"
     else
         AUTHOR_URL_CLEAN="${AUTHOR_URL%/}"
-        if [[ "$AUTHOR_URL_CLEAN" == "https://www.netresearch.de" ]]; then
-            success "plugin.json author.url is correct"
-        else
-            error "plugin.json author.url must be https://www.netresearch.de (got: $AUTHOR_URL)"
-        fi
+        # Netresearch DTT GmbH was renamed Lufox Digital GmbH. Both URLs pass
+        # until every skill repository carries the new one; then the former
+        # one is dropped.
+        case "$AUTHOR_URL_CLEAN" in
+            https://www.lufox.de|https://www.netresearch.de)
+                success "plugin.json author.url is correct" ;;
+            *)
+                error "plugin.json author.url must be https://www.lufox.de or https://www.netresearch.de (got: $AUTHOR_URL)" ;;
+        esac
     fi
 else
     error ".claude-plugin/plugin.json not found"
@@ -1261,10 +1265,11 @@ README_REQUIRED_HEADINGS=(
 )
 
 if [[ -f "$REPO_DIR/README.md" ]]; then
-    if grep -q "Netresearch" "$REPO_DIR/README.md"; then
-        success "README.md contains Netresearch reference"
+    # Either company name passes while the fleet moves from Netresearch to Lufox.
+    if grep -qE "Lufox|Netresearch" "$REPO_DIR/README.md"; then
+        success "README.md contains a Lufox reference"
     else
-        warning "README.md should contain Netresearch credits"
+        warning "README.md should contain Lufox credits"
     fi
 
     for heading in "${README_REQUIRED_HEADINGS[@]}"; do

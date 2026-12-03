@@ -894,6 +894,52 @@ fi
 chmod 644 "$PK_DIR/package.json"
 
 echo "----------------------------------------"
+echo "Company name and URL (Netresearch -> Lufox transition)"
+echo "----------------------------------------"
+# Netresearch DTT GmbH was renamed Lufox Digital GmbH. While the fleet moves,
+# both author URLs pass and any other URL is still an error.
+# author_url_case <name> <url> <ok|error> <label>
+author_url_case() {
+    local name="$1" url="$2" want="$3" label="$4" dir out got=none
+    dir="$TMP/au_$name"
+    rm -rf "$dir"; mkdir -p "$dir/.claude-plugin"
+    printf '{"name":"x","version":"1.0.0","author":{"name":"x","url":"%s"}}\n' "$url" > "$dir/.claude-plugin/plugin.json"
+    out="$(bash "$VALIDATOR" "$dir" 2>&1)"
+    if grep -qF 'plugin.json author.url is correct' <<<"$out"; then
+        got=ok
+    elif grep -qF 'plugin.json author.url must be' <<<"$out"; then
+        got=error
+    fi
+    if [[ "$got" == "$want" ]]; then ((PASS++)); else
+        echo "  FAIL $label: expected $want, got $got"; ((FAIL++)); fi
+    return 0
+}
+author_url_case lufox 'https://www.lufox.de' ok "the Lufox URL passes"
+author_url_case lufox_slash 'https://www.lufox.de/' ok "the Lufox URL with a trailing slash passes"
+author_url_case netresearch 'https://www.netresearch.de' ok "the former Netresearch URL still passes"
+author_url_case other 'https://example.com' error "any other URL is an error"
+
+# readme_brand_case <name> <readme-body> <ok|warn> <label>
+readme_brand_case() {
+    local name="$1" body="$2" want="$3" label="$4" dir out got=none
+    dir="$TMP/rb_$name"
+    rm -rf "$dir"; mkdir -p "$dir"
+    printf '%b' "$body" > "$dir/README.md"
+    out="$(bash "$VALIDATOR" "$dir" 2>&1)"
+    if grep -qF 'README.md contains a Lufox reference' <<<"$out"; then
+        got=ok
+    elif grep -qF 'README.md should contain Lufox credits' <<<"$out"; then
+        got=warn
+    fi
+    if [[ "$got" == "$want" ]]; then ((PASS++)); else
+        echo "  FAIL $label: expected $want, got $got"; ((FAIL++)); fi
+    return 0
+}
+readme_brand_case lufox '# X\n\nby Lufox Digital GmbH\n' ok "a README naming Lufox passes"
+readme_brand_case netresearch '# X\n\nby Netresearch DTT GmbH\n' ok "a README naming Netresearch still passes"
+readme_brand_case none '# X\n\nno company named\n' warn "a README naming neither warns"
+
+echo "----------------------------------------"
 echo "Passed: $PASS  Failed: $FAIL"
 [[ $FAIL -eq 0 ]] || { echo "Smoke tests FAILED"; exit 1; }
 echo "All validator smoke tests passed"

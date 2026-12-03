@@ -33,10 +33,12 @@ mechanical:
     severity: error
     desc: "Bare LICENSE file must not exist (use split licensing)"
 
+  # Netresearch DTT GmbH was renamed Lufox Digital GmbH; both names pass
+  # until every skill repository carries the new one.
   - id: SR-04
-    type: contains
+    type: regex
     target: LICENSE-MIT
-    pattern: "Netresearch DTT GmbH"
+    pattern: "Lufox Digital GmbH|Netresearch DTT GmbH"
     severity: error
     desc: "LICENSE-MIT must use correct entity name"
 
@@ -150,11 +152,11 @@ mechanical:
     desc: "README should have Installation section"
 
   - id: SR-20
-    type: contains
+    type: regex
     target: README.md
-    pattern: "Netresearch"
+    pattern: "Lufox|Netresearch"
     severity: warning
-    desc: "README should reference Netresearch"
+    desc: "README should reference Lufox"
 
   # SKILL.md checks
   - id: SR-21
