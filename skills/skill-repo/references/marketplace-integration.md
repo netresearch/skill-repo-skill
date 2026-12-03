@@ -3,11 +3,11 @@
 
 # Marketplace Integration
 
-How skills are synced to the Lufox Claude Code Marketplace.
+How skills reach the Lufox Claude Code Marketplace, and what to update there by hand.
 
 ## Separation from skill-repo rules
 
-- **This document** explains sync mechanics and source-vs-synced files.
+- **This document** explains what the catalogue holds and which of it is maintained by hand.
 - **Discovery, SEO, catalog completeness, and orphan rules for the marketplace Hub** live only in the marketplace repository: **[`AGENTS.md` in `netresearch/claude-code-marketplace`](https://github.com/netresearch/claude-code-marketplace/blob/main/AGENTS.md)**.
 - **Single skill repository quality** (README sections, `agents/openai.yaml`, GitHub Description/Topics, discovery YAML) lives here in **skill-repo-skill** — see [`repository-quality-rules.md`](repository-quality-rules.md), [`readme-template.md`](readme-template.md), [`skill-discovery-metadata.md`](skill-discovery-metadata.md).
 
@@ -15,135 +15,51 @@ Do **not** duplicate marketplace governance prose in skill-repo references; link
 
 ## Overview
 
-The [claude-code-marketplace](https://github.com/netresearch/claude-code-marketplace) aggregates skills from individual repositories via automated sync workflows.
+The [claude-code-marketplace](https://github.com/netresearch/claude-code-marketplace) is a catalogue of source references. It holds no copy of any skill: each entry in `.claude-plugin/marketplace.json` points at the skill repository, and Claude Code fetches the plugin (`SKILL.md`, `references/`, `scripts/`, `.claude-plugin/plugin.json` with its version) from that repository when a user installs or updates it.
 
-## Architecture
+There is no sync job. The scheduled `sync-skills.yml` workflow, `.sync-config.json`, the `skills/` copy and the `notify-marketplace.yml` trigger were removed in marketplace commit `5bbd2ba` (2026-01-19). Nothing in the marketplace changes when a skill repository changes.
 
-```
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│  skill-repo-1   │     │  skill-repo-2   │     │  skill-repo-N   │
-│  (source)       │     │  (source)       │     │  (source)       │
-└────────┬────────┘     └────────┬────────┘     └────────┬────────┘
-         │                       │                       │
-         └───────────────────────┼───────────────────────┘
-                                 │
-                                 ▼
-                    ┌────────────────────────┐
-                    │  claude-code-marketplace│
-                    │  (aggregator)           │
-                    │                         │
-                    │  skills/                │
-                    │  ├── skill-1/           │
-                    │  ├── skill-2/           │
-                    │  └── skill-N/           │
-                    └────────────────────────┘
-```
-
-## Sync Workflow
-
-### Automatic Sync (Scheduled)
-
-- **Frequency:** Weekly (Monday 2 AM UTC)
-- **Trigger:** GitHub Actions schedule
-- **Process:**
-  1. Clone each source repository
-  2. Extract semantic version from `.claude-plugin/plugin.json`
-  3. Append commit date for versioning
-  4. Copy skill files to `skills/` directory
-  5. Update marketplace metadata
-
-### On-Demand Sync
-
-Source repositories can trigger immediate sync via:
-
-```yaml
-# notify-marketplace.yml in source repo
-name: Notify Marketplace
-
-on:
-  release:
-    types: [published]
-
-jobs:
-  notify:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger marketplace sync
-        run: |
-          gh workflow run sync-skills.yml \
-            --repo netresearch/claude-code-marketplace
-        env:
-          GH_TOKEN: ${{ secrets.MARKETPLACE_SYNC_TOKEN }}
-```
-
-## Adding a Skill to Marketplace
-
-### Prerequisites
-
-1. Skill repository follows standard structure
-2. `.claude-plugin/plugin.json` has valid version
-3. Repository is public
-
-### Configuration
-
-Add skill to `.sync-config.json` in marketplace repo:
+## What the catalogue entry holds
 
 ```json
 {
-  "skills": [
-    {
-      "name": "my-skill",
-      "repo": "netresearch/my-skill",
-      "path": "skills/my-skill"
-    }
-  ]
+  "name": "my-skill",
+  "description": "One short listing text, ≤ 300 characters (hard cap 500), unique.",
+  "source": { "source": "github", "repo": "netresearch/my-skill" },
+  "category": "development",
+  "value_type": "..."
 }
 ```
 
-### Versioning
+| Field | Origin | Kept up to date by |
+|---|---|---|
+| `source` | the skill repository | never changes unless the repository moves |
+| `description` | written for the catalogue, usually shorter than `plugin.json`'s | **hand edit** in a marketplace PR |
+| `category`, `value_type` | marketplace taxonomy (`AGENTS.md` there) | hand edit |
+| plugin content and version | the skill repository | read at install or update time, nothing to do |
 
-Marketplace versions combine:
-- Semantic version from `.claude-plugin/plugin.json`
-- Last commit date
+Other marketplace surfaces with per-skill text, also maintained in the marketplace repository:
 
-Example: `1.2.3-20251021`
+- the README catalogue row (`| <slug> | [repo](url) | short text |`), checked by `scripts/validate.sh`;
+- the Codex catalogue `.agents/plugins/marketplace.json`, generated from the Claude catalogue by `scripts/sync-codex-marketplace.sh` (`--check` in CI);
+- the Pages site under `site/`: per-slug data in `site/src/_data/` (see `site/AGENTS.md`, "Per-slug data") and the skill README, which the site fetches at build time (weekly rebuild, ADR-0004).
 
-## Sync Workflow Details
+## When a skill's description or name changes
 
-### Files Synced
+A change in the skill repository does not reach the catalogue on its own. In the same piece of work:
 
-From source repository:
-- `SKILL.md`
-- `references/`
-- `scripts/`
-- `assets/`
-- `templates/`
-- `LICENSE-MIT`
-- `LICENSE-CC-BY-SA-4.0`
+1. Open a PR in `netresearch/claude-code-marketplace` that updates `plugins[].description` (and the README catalogue row if its text changes). Keep the catalogue text short; it is a listing text, not a copy of `plugin.json`.
+2. Run `scripts/sync-codex-marketplace.sh` and commit the regenerated Codex catalogue.
+3. Run `./scripts/validate.sh` (description rules: present, ≤ 500, unique; README row; Codex catalogue in sync).
+4. If the site shows the text (landing cards, German copy in `site/src/_data/descriptions_de.json`, social images), follow `site/AGENTS.md`; landing changes need refreshed visual baselines from CI.
 
-### Files NOT Synced
+The same applies to a renamed company or brand in descriptions: edit every affected entry by hand.
 
-- `README.md` (marketplace has its own)
-- `.github/`
-- `composer.json`
-- Dev configuration files
-- `claudedocs/`
+## Adding a skill to the marketplace
 
-### Marketplace Metadata
+Prerequisites: the repository follows the standard structure, `.claude-plugin/plugin.json` has a valid version, and the repository is public.
 
-Updated in `.claude-plugin/marketplace.json`:
-
-```json
-{
-  "skills": {
-    "my-skill": {
-      "version": "1.2.3-20251021",
-      "description": "Skill description",
-      "source": "netresearch/my-skill"
-    }
-  }
-}
-```
+In one marketplace PR: add the entry to `.claude-plugin/marketplace.json`, a README catalogue row, the regenerated Codex catalogue, and the per-slug site data listed in `site/AGENTS.md`. Run `./scripts/validate.sh`.
 
 ## User Installation
 
@@ -178,31 +94,18 @@ skills-directory route.
 |---------|-------------|
 | Discoverability | All skills in one place |
 | Curation | Quality-controlled collection |
-| Versioning | Automatic version tracking |
-| Updates | Sync keeps skills current |
+| Versioning | The version is the one in the skill repository's `plugin.json` |
+| Updates | Plugin content comes straight from the skill repository |
 | Simplicity | One-command installation |
 
 ## Troubleshooting
 
-### Skill Not Appearing
+### Skill not appearing
 
-1. Check `.sync-config.json` includes the skill
-2. Verify source repo is accessible
-3. Check sync workflow logs
-4. Ensure SKILL.md has valid frontmatter
+1. Check that `.claude-plugin/marketplace.json` in the marketplace has an entry for the skill and `./scripts/validate.sh` passes there.
+2. Verify the source repository is public and `.claude-plugin/plugin.json` is valid.
+3. Refresh the marketplace on the client (`/plugin marketplace update`).
 
-### Outdated Version
+### Outdated content or version
 
-1. Check last sync time in marketplace README
-2. Trigger manual sync if needed
-3. Verify source repo has new commits/releases
-
-### Sync Failures
-
-Common causes:
-- Invalid SKILL.md frontmatter
-- Missing required files
-- Network/API issues
-- Permission problems
-
-Check GitHub Actions logs in marketplace repo.
+The client reads plugin content and version from the skill repository; update the plugin on the client. Only the catalogue fields (description, category, value type) live in the marketplace and need a marketplace PR.
