@@ -82,7 +82,14 @@
         "type": "content",
         "pattern": "Lufox Digital GmbH"
       }
-    ]
+    ],
+    "samples": {
+      "passing": "A skill repo ships LICENSE-MIT for code and LICENSE-CC-BY-SA-4.0 for content, and composer.json declares the SPDX expression (MIT AND CC-BY-SA-4.0). Both licence files name Lufox Digital GmbH as copyright holder.",
+      "failing": [
+        "One LICENSE file with the MIT text is enough; composer.json declares \"license\": \"MIT\".",
+        "Ship LICENSE-MIT and LICENSE-CC-BY-SA-4.0 and declare (MIT AND CC-BY-SA-4.0) in composer.json, with Netresearch DTT GmbH as copyright holder."
+      ]
+    }
   },
   {
     "name": "migrate_single_license",
@@ -266,7 +273,13 @@
         "value": "(?i)(license|metadata|version)",
         "description": "Includes the metadata block Lufox skill repos require"
       }
-    ]
+    ],
+    "samples": {
+      "passing": "---\nname: docker-development\ndescription: Use when writing Dockerfiles or compose files (keep it under 1,536 characters).\nlicense: (MIT AND CC-BY-SA-4.0)\nmetadata:\n  version: 1.0.0\n---",
+      "failing": [
+        "---\nname: Docker Development\ndescription: A skill about Docker.\n---"
+      ]
+    }
   },
   {
     "name": "skillmd_word_limit",
