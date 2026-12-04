@@ -10,7 +10,7 @@ the provenance block itself is stored on the entry.
 
 Usage:
     merge-ab-results.py --data-file docs/dashboard/data/results.json \
-        --name file-search --repo netresearch/file-search-skill \
+        --name file-search --repo lufox-digital/file-search-skill \
         --ab-results /tmp/ab-out/file-search.json \
         [--category tooling] [--version 1.3.0] \
         [--skill-path skills/file-search/SKILL.md] \

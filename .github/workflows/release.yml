@@ -49,14 +49,14 @@ name: Release Skill
 # fork this workflow only after granting those scopes.
 # Verify a downloaded archive:
 #   gh attestation verify <archive>.zip --repo <org>/<repo-name> \
-#     --signer-workflow netresearch/skill-repo-skill/.github/workflows/release.yml
+#     --signer-workflow lufox-digital/skill-repo-skill/.github/workflows/release.yml
 #   sha256sum --check SHA256SUMS.txt   # after verifying the signature below
 # Verify the checksums signature with cosign. The cert SAN reflects the SIGNER
 # (this reusable workflow), NOT the caller; pin the regex to skill-repo-skill,
 # not the consuming repo:
 #   cosign verify-blob \
 #     --bundle SHA256SUMS.txt.sigstore.json \
-#     --certificate-identity-regexp "^https://github\.com/netresearch/skill-repo-skill/\.github/workflows/release\.yml@" \
+#     --certificate-identity-regexp "^https://github\.com/lufox-digital/skill-repo-skill/\.github/workflows/release\.yml@" \
 #     --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
 #     SHA256SUMS.txt
 

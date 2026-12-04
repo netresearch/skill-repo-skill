@@ -200,7 +200,7 @@ The [marketplace](https://github.com/netresearch/claude-code-marketplace) is the
 
 Skill repositories **must not** enable GitHub Pages by default.
 
-- **PASS:** `gh api repos/netresearch/<repo>/pages` returns **HTTP 404** (Pages disabled).
+- **PASS:** `gh api repos/lufox-digital/<repo>/pages` returns **HTTP 404** (Pages disabled).
 - **FAIL:** Pages is enabled without satisfying the criteria below.
 
 ### When Pages is appropriate

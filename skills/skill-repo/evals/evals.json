@@ -343,7 +343,7 @@
     "assertions": [
       {
         "type": "content_regex",
-        "value": "netresearch/skill-repo-skill/\\.github/workflows/validate\\.yml@main",
+        "value": "lufox-digital/skill-repo-skill/\\.github/workflows/validate\\.yml@main",
         "description": "Uses the org reusable at @main"
       },
       {
@@ -363,9 +363,9 @@
       }
     ],
     "samples": {
-      "passing": "jobs: validate: uses: netresearch/skill-repo-skill/.github/workflows/validate.yml@main with permissions: contents: read, triggered on push and pull_request. Lufox-owned reusables stay on @main on purpose so upstream fixes propagate — the SHA-pin rule applies to third-party actions, not to these.",
+      "passing": "jobs: validate: uses: lufox-digital/skill-repo-skill/.github/workflows/validate.yml@main with permissions: contents: read, triggered on push and pull_request. Lufox-owned reusables stay on @main on purpose so upstream fixes propagate — the SHA-pin rule applies to third-party actions, not to these.",
       "failing": [
-        "Pin it to a commit SHA like netresearch/skill-repo-skill/.github/workflows/validate.yml@a1b2c3d for supply-chain safety.",
+        "Pin it to a commit SHA like lufox-digital/skill-repo-skill/.github/workflows/validate.yml@a1b2c3d for supply-chain safety.",
         "Copy the jobs from validate.yml into your own workflow file so the repo is self-contained."
       ]
     }
@@ -569,13 +569,20 @@
       },
       {
         "type": "content",
-        "pattern": "netresearch/skill-repo-skill"
+        "pattern": "lufox-digital/\\.github/\\.github/workflows/auto-merge-deps\\.yml"
       },
       {
         "type": "content",
         "pattern": "(dependabot|renovate|pull_request)"
       }
-    ]
+    ],
+    "samples": {
+      "passing": "Add .github/workflows/auto-merge-deps.yml that calls lufox-digital/.github/.github/workflows/auto-merge-deps.yml@main on pull_request_target, so Renovate and Dependabot PRs merge once their checks pass.",
+      "failing": [
+        "Add .github/workflows/auto-merge-deps.yml that calls netresearch/.github/.github/workflows/auto-merge-deps.yml@main on pull_request.",
+          "Add .github/workflows/auto-merge-deps.yml that calls lufox-digital/skill-repo-skill/.github/workflows/auto-merge-deps.yml@main on pull_request_target."
+      ]
+    }
   },
   {
     "name": "retire_superseded_skill",

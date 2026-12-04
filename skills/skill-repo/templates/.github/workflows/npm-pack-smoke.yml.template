@@ -26,4 +26,4 @@ permissions:
 
 jobs:
   pack:
-    uses: netresearch/skill-repo-skill/.github/workflows/npm-pack-smoke.yml@main
+    uses: lufox-digital/skill-repo-skill/.github/workflows/npm-pack-smoke.yml@main

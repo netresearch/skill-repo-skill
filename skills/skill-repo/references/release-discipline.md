@@ -819,7 +819,7 @@ Callers must grant three permissions on the calling job:
 # .github/workflows/release.yml in the consuming repo
 jobs:
   release:
-    uses: netresearch/skill-repo-skill/.github/workflows/release.yml@main
+    uses: lufox-digital/skill-repo-skill/.github/workflows/release.yml@main
     permissions:
       contents: write          # release upload
       id-token: write          # OIDC for sigstore (Cosign + attest-build-provenance)
@@ -843,7 +843,7 @@ so it cannot regress silently.
 
 ### Verify a downloaded release archive
 
-Both commands below pin verification to the **specific repository** that's expected to have produced the release. `--owner netresearch` and `https://github.com/netresearch/.*` are tempting shortcuts but match every workflow run in the org — meaning a compromised or unrelated netresearch repo could mint a valid-looking attestation against an artefact that was never released from this repo. Always pin to the named repo.
+Both commands below pin verification to the **specific repository** that's expected to have produced the release. `--owner lufox-digital` and `https://github.com/lufox-digital/.*` are tempting shortcuts but match every workflow run in the org — meaning a compromised or unrelated netresearch repo could mint a valid-looking attestation against an artefact that was never released from this repo. Always pin to the named repo.
 
 ```bash
 # SLSA build provenance (GitHub-native attestation API)
@@ -851,20 +851,20 @@ Both commands below pin verification to the **specific repository** that's expec
 # Archive name patterns: <skill>-skill-vX.Y.Z.zip and <plugin>-plugin-vX.Y.Z.zip.
 # --signer-workflow is required: the attestation is signed by the shared
 # reusable workflow, and --repo alone checks the signer against the consumer.
-gh attestation verify <skill-name>-skill-vX.Y.Z.zip --repo netresearch/<repo-name> \
-  --signer-workflow netresearch/skill-repo-skill/.github/workflows/release.yml
+gh attestation verify <skill-name>-skill-vX.Y.Z.zip --repo lufox-digital/<repo-name> \
+  --signer-workflow lufox-digital/skill-repo-skill/.github/workflows/release.yml
 echo "rc=$?"   # success prints nothing when stdout is not a terminal
 
 # Cosign sign-blob signature on the checksums (no GitHub API needed).
 # The cert SAN reflects the SIGNER, which is the shared reusable release
-# workflow (`netresearch/skill-repo-skill`), NOT the consuming repo. Pin the
+# workflow (`lufox-digital/skill-repo-skill`), NOT the consuming repo. Pin the
 # regex to skill-repo-skill, not the consumer, for the same reason
 # `gh attestation verify` above needs `--signer-workflow`. The org-wide form
-# `https://github.com/netresearch/.*` would accept signatures from any repo,
+# `https://github.com/lufox-digital/.*` would accept signatures from any repo,
 # branch, or workflow in the org — too loose for supply-chain verification.
 cosign verify-blob \
   --bundle SHA256SUMS.txt.sigstore.json \
-  --certificate-identity-regexp "^https://github\.com/netresearch/skill-repo-skill/\.github/workflows/release\.yml@" \
+  --certificate-identity-regexp "^https://github\.com/lufox-digital/skill-repo-skill/\.github/workflows/release\.yml@" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
   SHA256SUMS.txt
 
@@ -873,6 +873,8 @@ sha256sum --check SHA256SUMS.txt
 ```
 
 If verification fails:
+
+Releases made before the organisation rename (2026-12-04) are signed with the identity `https://github.com/netresearch/…`. Do not widen the regex to the old name: `netresearch` is now another organisation. Verify such a release with `gh attestation verify <file> --owner netresearch --format json` and check that `.[].verificationResult.signature.certificate.sourceRepositoryOwnerIdentifier` is `151247`, the immutable ID of our organisation (derived from the sigstore-go source, not yet tried on a real release).
 
 - `gh attestation verify` returns `Error: verifying with issuer "sigstore.dev"` when `--signer-workflow` is missing: `--repo` then also constrains the signer, and the signer is `skill-repo-skill`, not the consumer. Measured with gh 2.101.0 on github-release-skill v1.1.0 and v1.2.0; both pass with the flag, and a random file then fails with HTTP 404.
 - `gh attestation verify` returns `error: no attestations found` when `--repo` is wrong (or when the release predates this workflow).

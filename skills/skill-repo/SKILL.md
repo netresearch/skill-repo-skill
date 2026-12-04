@@ -90,10 +90,10 @@ Skill repos MUST delegate CI to skill-repo-skill reusable workflows:
 
 ```yaml
 # .github/workflows/validate.yml
-uses: netresearch/skill-repo-skill/.github/workflows/validate.yml@main
+uses: lufox-digital/skill-repo-skill/.github/workflows/validate.yml@main
 ```
 
-Callers: `validate.yml`, `release.yml` (here); `auto-merge-deps.yml` (`netresearch/.github`). Auto-merge/pr-quality use `pull_request_target`. No inline Actions. Domain reusables: `docs/ARCHITECTURE.md`.
+Callers: `validate.yml`, `release.yml` (here); `auto-merge-deps.yml` (`lufox-digital/.github`). Auto-merge/pr-quality use `pull_request_target`. No inline Actions. Domain reusables: `docs/ARCHITECTURE.md`.
 
 ## Releasing
 

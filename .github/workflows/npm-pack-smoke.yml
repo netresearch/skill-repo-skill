@@ -11,7 +11,7 @@
 #      tarball, otherwise installed scripts break.
 #
 # Called from skill repos via .github/workflows/npm-pack-smoke.yml using
-# `uses: netresearch/skill-repo-skill/.github/workflows/npm-pack-smoke.yml@main`.
+# `uses: lufox-digital/skill-repo-skill/.github/workflows/npm-pack-smoke.yml@main`.
 # See skills/skill-repo/references/installation-methods.md for the rationale.
 #
 # Inputs: none. Reads only the caller repo's checked-out tree (no untrusted
