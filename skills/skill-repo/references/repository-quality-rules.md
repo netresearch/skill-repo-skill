@@ -17,7 +17,7 @@
 - GitHub Repository SEO
 - GitHub Pages policy
 
-Prüfbare Regeln für **einzelne Skill-Repositories** (`netresearch/*-skill`).
+Prüfbare Regeln für **einzelne Skill-Repositories** (`lufox-digital/*-skill`).
 **Nicht** für das Marketplace-Repository — Discovery-Katalog- und SEO-Governance für den Hub liegen in **`lufox-digital/claude-code-marketplace`** (`AGENTS.md` dort).
 
 ---

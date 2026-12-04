@@ -202,7 +202,7 @@ For Node.js / TypeScript projects, install skills as npm packages discovered by 
 ```bash
 npm install --save-dev \
   @netresearch/agent-skill-coordinator \
-  github:netresearch/{repo-name}
+  github:lufox-digital/{repo-name}
 ```
 
 For pnpm, allowlist the coordinator's `postinstall` so it can write `AGENTS.md`:

@@ -33,7 +33,7 @@ Accepted. Adding `"private": true` — current scaffolding template (`skills/ski
 **Criteria:** These skills are markdown content (procedural knowledge), not executable code where pinning protects against breakage. Consumers want skill-content updates by default. Pinning is an advanced opt-in.
 
 ```markdown
-Declined as primary advice. The default `github:netresearch/{repo-name}` form intentionally tracks the default branch so consumers receive skill-content updates — these skills are markdown content (procedural knowledge), not executable code where breakage matters. Pinning is an advanced use-case, not a default. Consumers can append `#vX.Y.Z` themselves for reproducibility (`github:netresearch/{repo-name}#v1.2.3`); we don't surface that in the README to keep the install path simple.
+Declined as primary advice. The default `github:lufox-digital/{repo-name}` form intentionally tracks the default branch so consumers receive skill-content updates — these skills are markdown content (procedural knowledge), not executable code where breakage matters. Pinning is an advanced use-case, not a default. Consumers can append `#vX.Y.Z` themselves for reproducibility (`github:lufox-digital/{repo-name}#v1.2.3`); we don't surface that in the README to keep the install path simple.
 ```
 
 (Reference: this is the response we used on [skill-repo-skill PR #82](https://github.com/lufox-digital/skill-repo-skill/pull/82).)

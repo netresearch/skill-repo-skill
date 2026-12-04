@@ -801,23 +801,23 @@ if git -C "$REPO_DIR" rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 # --- Organisation reusable workflows are called at @main ---
-# First-party reusables (netresearch/<repo>/.github/workflows/<name>.yml) are
+# First-party reusables (lufox-digital/<repo>/.github/workflows/<name>.yml) are
 # referenced at @main, never at a commit hash: they are maintained together with
 # their callers, and a hash freezes a caller on an old copy while Renovate opens
 # digest PRs for it. A hash pin of netresearch/.github's script-check.yml slipped
 # into a skill repository next to eighteen @main callers, and only a
 # Renovate PR exposed it. Third-party
-# actions stay SHA-pinned; this check reads netresearch/* reusables only.
+# actions stay SHA-pinned; this check reads lufox-digital/* reusables only.
 if [[ -d "$REPO_DIR/.github/workflows" ]]; then
     PINNED_INTERNAL="$(grep -n -H -E '^[[:space:]]*(-[[:space:]]+)?uses[[:space:]]*:[[:space:]]*["'\'']?lufox-digital/[^/@[:space:]]+/\.github/workflows/[^@[:space:]]+@[0-9a-f]{40}' \
         "$REPO_DIR"/.github/workflows/*.yml "$REPO_DIR"/.github/workflows/*.yaml 2>/dev/null \
         | sed "s|^$REPO_DIR/||" || true)"
     if [[ -n "$PINNED_INTERNAL" ]]; then
         while IFS= read -r hit; do
-            error "organisation reusable workflow pinned to a commit hash: ${hit%%:*}:$(cut -d: -f2 <<<"$hit") — call netresearch/* reusables at @main"
+            error "organisation reusable workflow pinned to a commit hash: ${hit%%:*}:$(cut -d: -f2 <<<"$hit") — call lufox-digital/* reusables at @main"
         done <<<"$PINNED_INTERNAL"
     else
-        success "netresearch reusable workflows are called at @main"
+        success "lufox-digital reusable workflows are called at @main"
     fi
 fi
 
