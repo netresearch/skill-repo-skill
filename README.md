@@ -34,7 +34,7 @@ This is an **Agent Skill** following the [open standard](https://agentskills.io)
 
 - Creating or bootstrapping a **Lufox-style skill repository**
 - Standardizing layout, `composer.json`, `plugin.json` / `.claude-plugin/plugin.json`, or release workflows
-- Wiring **reusable CI** from `netresearch/skill-repo-skill`
+- Wiring **reusable CI** from `lufox-digital/skill-repo-skill`
 - Fixing **validation errors** from `validate-skill.sh` or marketplace packaging
 - Migrating to **split licensing** (`LICENSE-MIT` + `LICENSE-CC-BY-SA-4.0`)
 
@@ -63,27 +63,27 @@ This is an **Agent Skill** following the [open standard](https://agentskills.io)
 
 ## Related skills
 
-- [`agent-rules-skill`](https://github.com/netresearch/agent-rules-skill) — AGENTS.md and agent onboarding patterns
-- [`agent-harness-skill`](https://github.com/netresearch/agent-harness-skill) — harness verification and docs layout
+- [`agent-rules-skill`](https://github.com/lufox-digital/agent-rules-skill) — AGENTS.md and agent onboarding patterns
+- [`agent-harness-skill`](https://github.com/lufox-digital/agent-harness-skill) — harness verification and docs layout
 
 ## Installation
 
 ### Marketplace (recommended)
 
-Add the [Lufox marketplace](https://github.com/netresearch/claude-code-marketplace) once, then install this plugin from it:
+Add the [Lufox marketplace](https://github.com/lufox-digital/claude-code-marketplace) once, then install this plugin from it:
 
 ```bash
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 /plugin install skill-repo@netresearch-claude-code-marketplace
 ```
 
-> **Do not** run `/plugin marketplace add netresearch/skill-repo-skill`. `marketplace add` needs a `.claude-plugin/marketplace.json` catalog; this repo ships a `.claude-plugin/plugin.json` plugin manifest, so that fails with `Marketplace file not found`.
+> **Do not** run `/plugin marketplace add lufox-digital/skill-repo-skill`. `marketplace add` needs a `.claude-plugin/marketplace.json` catalog; this repo ships a `.claude-plugin/plugin.json` plugin manifest, so that fails with `Marketplace file not found`.
 
 ### Without a marketplace: skills directory (Claude Code 2.1.157+)
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/netresearch/skill-repo-skill.git \
+git clone https://github.com/lufox-digital/skill-repo-skill.git \
   ~/.claude/skills/skill-repo
 ```
 
@@ -94,14 +94,14 @@ Loads as `skill-repo@skills-dir` on the next session. Update with `git -C ~/.cla
 Install with any [Agent Skills](https://agentskills.io)-compatible agent:
 
 ```bash
-npx skills add https://github.com/netresearch/skill-repo-skill --skill skill-repo
+npx skills add https://github.com/lufox-digital/skill-repo-skill --skill skill-repo
 ```
 
 > **Limitation:** `npx skills` installs `SKILL.md`-based skills only. It reads `.claude-plugin/plugin.json` to *locate* skills, not to register a plugin, so `hooks/`, `agents/`, `commands/`, `bin/` and `.mcp.json` are left out. Use the marketplace or the skills directory when a repo ships any of those.
 
 ### Download release
 
-Download the [latest release](https://github.com/netresearch/skill-repo-skill/releases/latest) and extract to your agent’s skills directory.
+Download the [latest release](https://github.com/lufox-digital/skill-repo-skill/releases/latest) and extract to your agent’s skills directory.
 
 ### Composer (PHP projects)
 
@@ -109,17 +109,17 @@ Download the [latest release](https://github.com/netresearch/skill-repo-skill/re
 composer require netresearch/skill-repo-skill
 ```
 
-Requires [netresearch/composer-agent-skill-plugin](https://github.com/netresearch/composer-agent-skill-plugin).
+Requires [netresearch/composer-agent-skill-plugin](https://github.com/lufox-digital/composer-agent-skill-plugin).
 
 ### npm (Node projects)
 
 ```bash
 npm install --save-dev \
   @netresearch/agent-skill-coordinator \
-  github:netresearch/skill-repo-skill
+  github:lufox-digital/skill-repo-skill
 ```
 
-Requires [@netresearch/agent-skill-coordinator](https://github.com/netresearch/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, allowlist the coordinator’s postinstall:
+Requires [@netresearch/agent-skill-coordinator](https://github.com/lufox-digital/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, allowlist the coordinator’s postinstall:
 
 ```json
 {
@@ -162,7 +162,7 @@ The layout for a Lufox skill repository (one or more skills per repo):
 
 ### Installation methods (summary)
 
-1. **Marketplace** (recommended) — `/plugin marketplace add netresearch/claude-code-marketplace`, then `/plugin install <plugin-name>@netresearch-claude-code-marketplace`
+1. **Marketplace** (recommended) — `/plugin marketplace add lufox-digital/claude-code-marketplace`, then `/plugin install <plugin-name>@netresearch-claude-code-marketplace`
 2. **Skills directory** — clone into `~/.claude/skills/<plugin-name>/`; loads as `<plugin-name>@skills-dir`, no marketplace (Claude Code 2.1.157+)
 3. **npx (skills.sh)** — `npx skills add <repo-url> --skill <name>` (skills only: drops hooks, agents, commands, `bin/`)
 4. **Release download** — GitHub Releases (skill files only)
@@ -273,11 +273,11 @@ In CI, every push to `main` and every pull request runs Skill Tests (`tests-call
 
 This repository follows the Lufox organisation policies:
 
-- [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and disputes resolved, and continuity.
-- [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
-- [Handling of dependency and code analysis findings](https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): thresholds, deadlines and the exception process for dependency (SCA) and static analysis (SAST) findings.
-- [Secret management](https://github.com/netresearch/.github/blob/main/SECURITY.md#secret-management): how CI and release credentials are stored, accessed and rotated.
-- [Access roster](https://github.com/netresearch/.github/blob/main/docs/access-roster.md): who holds administrative access to this repository and the organisation.
+- [Governance](https://github.com/lufox-digital/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and disputes resolved, and continuity.
+- [Roadmap](https://github.com/lufox-digital/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
+- [Handling of dependency and code analysis findings](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): thresholds, deadlines and the exception process for dependency (SCA) and static analysis (SAST) findings.
+- [Secret management](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#secret-management): how CI and release credentials are stored, accessed and rotated.
+- [Access roster](https://github.com/lufox-digital/.github/blob/main/docs/access-roster.md): who holds administrative access to this repository and the organisation.
 
 The security assurance case for this repository (threat model, trust boundaries, countermeasures and limits) is in [docs/SECURITY-ASSURANCE.md](docs/SECURITY-ASSURANCE.md).
 

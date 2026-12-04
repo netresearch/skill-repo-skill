@@ -3,7 +3,7 @@
 
 # Security assurance case — skill-repo-skill
 
-This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it and, where one exists, the test that checks it. Reporting a vulnerability: see the organisation's [security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md). Known scanner false positives are recorded in [SECURITY-AUDIT.md](../SECURITY-AUDIT.md).
+This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it and, where one exists, the test that checks it. Reporting a vulnerability: see the organisation's [security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md). Known scanner false positives are recorded in [SECURITY-AUDIT.md](../SECURITY-AUDIT.md).
 
 ## What the repository ships
 
@@ -36,7 +36,7 @@ The scripts have no network listener and store no credentials. Only the fleet dr
 - **The repository being checked or changed.** Its files are data to the check scripts. The release scripts change a fixed set of files in it (see "What a user cannot expect").
 - **Fleet operator.** Runs the driver with their own GitHub and signing credentials; the driver is as trusted as that operator.
 - **Calling repositories.** Each skill repository calls the reusable workflows at `@main` and passes inputs. It trusts this repository's `main`. The workflows in turn treat the caller's inputs and code as the caller's own: `ci-python.yml` runs `inputs.test-command` as a shell command (passed through `env:` and run with `eval`), and `tests.yml` runs the caller's tests and `composer install`.
-- **GitHub Actions.** Third-party actions are pinned to commit SHAs. The organisation's reusable workflows (`netresearch/.github`, `netresearch/typo3-ci-workflows`) are called at `@main`.
+- **GitHub Actions.** Third-party actions are pinned to commit SHAs. The organisation's reusable workflows (`lufox-digital/.github`, `lufox-digital/typo3-ci-workflows`) are called at `@main`.
 - **Contributors.** Changes reach `main` through pull requests. On 2026-10-23, the branch protection of `main` required signed commits and five status checks: Skill Validation, the npm tarball check (`pack / Verify tarball contents`), Skill Tests, DCO and `All security checks`, the `gate` job of `security.yml`, which fails when Betterleaks, zizmor, dependency review, Composer Audit with Opengrep or CodeQL fails. A repository ruleset adds a `code_scanning` rule that blocks a merge on CodeQL security alerts of severity high or higher and on CodeQL alerts of level error. It requires no approving review. These are repository settings, not files in this repository.
 
 ## Threats and countermeasures

@@ -22,7 +22,7 @@ The marketplace aggregates all Lufox skills in one place.
 ### Setup
 
 ```bash
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 ```
 
 ### Usage
@@ -45,13 +45,13 @@ never derive it from the repo slug.
 
 ```bash
 # WRONG — fails with: Marketplace file not found at .../marketplace.json
-/plugin marketplace add netresearch/{repo-name}
+/plugin marketplace add lufox-digital/{repo-name}
 ```
 
 `marketplace add` requires the target repo to contain a
 `.claude-plugin/marketplace.json` **catalog**. Skill repos ship a
 `.claude-plugin/plugin.json` **plugin manifest** instead, so this fails. The
-catalog is `netresearch/claude-code-marketplace`; its entries point back at
+catalog is `lufox-digital/claude-code-marketplace`; its entries point back at
 each skill repo as their source, so installing from it still fetches the code
 from this repo.
 
@@ -74,7 +74,7 @@ copied into the plugin cache.
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/netresearch/{repo-name}.git \
+git clone https://github.com/lufox-digital/{repo-name}.git \
   ~/.claude/skills/{plugin-name}
 ```
 
@@ -163,7 +163,7 @@ For PHP projects, install skills as Composer packages.
 
 1. PHP 8.2+
 2. Composer 2.1+
-3. [composer-agent-skill-plugin](https://github.com/netresearch/composer-agent-skill-plugin)
+3. [composer-agent-skill-plugin](https://github.com/lufox-digital/composer-agent-skill-plugin)
 
 ### Installation
 
@@ -195,14 +195,14 @@ For Node.js / TypeScript projects, install skills as npm packages discovered by 
 ### Prerequisites
 
 1. Node.js 18+ and npm 9+ (or pnpm/yarn equivalent)
-2. [`@netresearch/agent-skill-coordinator`](https://github.com/netresearch/node-agent-skill-coordinator) — peer dependency that scans `node_modules` and registers skills in `AGENTS.md`
+2. [`@netresearch/agent-skill-coordinator`](https://github.com/lufox-digital/node-agent-skill-coordinator) — peer dependency that scans `node_modules` and registers skills in `AGENTS.md`
 
 ### Installation
 
 ```bash
 npm install --save-dev \
   @netresearch/agent-skill-coordinator \
-  github:netresearch/{repo-name}
+  github:lufox-digital/{repo-name}
 ```
 
 For pnpm, allowlist the coordinator's `postinstall` so it can write `AGENTS.md`:

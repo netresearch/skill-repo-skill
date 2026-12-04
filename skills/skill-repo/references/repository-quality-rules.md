@@ -17,8 +17,8 @@
 - GitHub Repository SEO
 - GitHub Pages policy
 
-Prüfbare Regeln für **einzelne Skill-Repositories** (`netresearch/*-skill`).
-**Nicht** für das Marketplace-Repository — Discovery-Katalog- und SEO-Governance für den Hub liegen in **`netresearch/claude-code-marketplace`** (`AGENTS.md` dort).
+Prüfbare Regeln für **einzelne Skill-Repositories** (`lufox-digital/*-skill`).
+**Nicht** für das Marketplace-Repository — Discovery-Katalog- und SEO-Governance für den Hub liegen in **`lufox-digital/claude-code-marketplace`** (`AGENTS.md` dort).
 
 ---
 
@@ -55,7 +55,7 @@ Generalisiert die Routing-Regel der retro-skill `destination-taxonomy` („mecha
 - **Hinweis:** Checkpoint-Patterns unterliegen der Runner-Allowlist (`is_safe_eval_command`, automated-assessment `run-checkpoints.sh`): einzeilig, kein `bash` als Basiskommando, kein `;`/`&&`/`$()`; Repo-Scripts sind dort nicht aufrufbar — komplexe Prüfungen gehören nach `scripts/` und werden im Checkpoint als allowlist-konformes Pattern **gespiegelt, nicht aufgerufen** (Beispiel: Checkpoint SR-37 spiegelt `skills/skill-repo/scripts/check-version-parity.sh`).
 - **Hinweis:** Ein Checkpoint-Pattern wird über den Parser von `run-checkpoints.sh` geprüft, nicht über `yq -r`. Der Runner liest `checkpoints.yaml` zeilenweise mit Bash-Regex und dekodiert in Werten in doppelten Anführungszeichen nur `\"` und `\\`. Ein `\t` oder `\n` in doppelten Anführungszeichen und ein `''` in einfachen Anführungszeichen erreichen das Kommando deshalb unverändert, während `yq -r` sie auflöst. Ein Pattern, das über `yq -r` plus `bash <<<` besteht, kann im Runner deshalb bei jedem Lauf scheitern. Bevorzugt werden Skalare ohne Anführungszeichen und ohne Escape-Sequenzen, bei denen Rohzeile und dekodierter Wert gleich sind; die letzte Prüfung ist ein Lauf von `run-checkpoints.sh` gegen den echten Baum.
 - **WARN**, wenn ein `llm_reviews`-Checkpoint einen ausführbaren Befehl am Zeilenanfang enthält. Ein Prompt, der eine Shell-Pipeline zeigt, beschreibt eine mechanische Prüfung in Prosa — sie läuft nie und kann nicht regressieren. Gehört der entscheidende Teil nach `mechanical`, bleibt im LLM-Eintrag nur die Bewertung, die das Kommando nicht leisten kann. Behält ein Eintrag bewusst beide Hälften, deklariert er das mit `# mechanical-counterpart: <ID>` im Block; `validate-skill.sh` prüft beides und meldet einen Treffer als Warnung.
-- **WARN**, wenn ein ausgeliefertes Script unter `scripts/` von keinem Test unter `tests/` oder `skills/*/scripts/tests/` referenziert wird; `validate-skill.sh` meldet es als Warnung. Skripte sind die ausführbare Oberfläche eines Skills, und ohne Test überlebt ein Defekt beliebig lange: eine Flottenmessung fand **276 Scripts in 27 von 33 Repos** ohne eine einzige Testdatei, darunter ein Verifier, der wegen `set -e` plus `((VAR++))` seit Jahren nach dem ersten Treffer abbrach und 11 von 12 Abschnitten übersprang. Ausgeführt werden die Tests vom Reusable `netresearch/skill-repo-skill/.github/workflows/tests.yml@main` — ein Test, den keine Pipeline startet, ist kein Gate.
+- **WARN**, wenn ein ausgeliefertes Script unter `scripts/` von keinem Test unter `tests/` oder `skills/*/scripts/tests/` referenziert wird; `validate-skill.sh` meldet es als Warnung. Skripte sind die ausführbare Oberfläche eines Skills, und ohne Test überlebt ein Defekt beliebig lange: eine Flottenmessung fand **276 Scripts in 27 von 33 Repos** ohne eine einzige Testdatei, darunter ein Verifier, der wegen `set -e` plus `((VAR++))` seit Jahren nach dem ersten Treffer abbrach und 11 von 12 Abschnitten übersprang. Ausgeführt werden die Tests vom Reusable `lufox-digital/skill-repo-skill/.github/workflows/tests.yml@main` — ein Test, den keine Pipeline startet, ist kein Gate.
 - Inhaltliche Bewertung, was überhaupt in einen Skill gehört: siehe Content value rubric in [`skill-quality.md`](skill-quality.md).
 
 ---
@@ -113,7 +113,7 @@ Nach dem Umstellen einmal im Standardmodus durchlaufen, mit unveränderten Einst
 
 **Regel: Ein ausführbares `scripts/*.py` eines Skills verlangt Python 3.11 oder neuer und wird mit `uv run` gestartet. Dasselbe gilt für ein Skript im Repo-Root `scripts/` oder in `hooks/`, das ein Hook aus `hooks/hooks.json` startet.**
 
-3.11 ist die älteste Python-Version, die upstream noch pflegt: 3.10 ist seit dem 2026-10-01 end-of-life. `python3` startet dagegen den Interpreter, der auf dem Host zuerst im `PATH` liegt. Auf macOS mit den Command Line Tools ist das 3.9.6. Dort brach `detect-mechanical.py` aus `retro-skill` an `itertools.pairwise` ab ([retro-skill#201](https://github.com/netresearch/retro-skill/issues/201)), und vier weitere Skripte desselben Skills hätten an `datetime.UTC` abgebrochen.
+3.11 ist die älteste Python-Version, die upstream noch pflegt: 3.10 ist seit dem 2026-10-01 end-of-life. `python3` startet dagegen den Interpreter, der auf dem Host zuerst im `PATH` liegt. Auf macOS mit den Command Line Tools ist das 3.9.6. Dort brach `detect-mechanical.py` aus `retro-skill` an `itertools.pairwise` ab ([retro-skill#201](https://github.com/lufox-digital/retro-skill/issues/201)), und vier weitere Skripte desselben Skills hätten an `datetime.UTC` abgebrochen.
 
 Ob ein Skript auf einer älteren Version läuft, misst ein echter Interpreter, kein statisches Werkzeug. `vermin` 1.9.2 meldet für `def f(x: int | None) -> str | None` als Mindestversion 3.0, auch mit `--eval-annotations`; Python 3.9 bricht beim Import mit `TypeError: unsupported operand type(s) for |` ab. Also `uv run --python 3.9 <skript> --help` oder ein `python:3.9-slim`-Container, und vermin nur als Hinweis auf weitere Fundstellen. `uv run` installiert dabei die Abhängigkeiten aus dem PEP-723-Block; trägt der Block schon `requires-python = ">=3.11"`, warnt uv 0.13.1 nur und startet das Skript trotzdem auf 3.9. `uvx --python 3.9 python <skript>` liest den Block nicht, und ein Skript mit Fremdimport bricht dann an `ModuleNotFoundError` ab, bevor die Version überhaupt geprüft ist.
 
@@ -194,7 +194,7 @@ Bei Änderungen an Discovery-Inhalten: siehe [`marketplace-integration.md`](mark
 
 ## GitHub Pages policy
 
-The [marketplace](https://github.com/netresearch/claude-code-marketplace) is the canonical public discovery and storytelling layer for all Lufox Agent Skills. Repository Pages are **secondary, skill-specific documentation surfaces**.
+The [marketplace](https://github.com/lufox-digital/claude-code-marketplace) is the canonical public discovery and storytelling layer for all Lufox Agent Skills. Repository Pages are **secondary, skill-specific documentation surfaces**.
 
 ### Default: Pages disabled
 
@@ -220,7 +220,7 @@ Enable GitHub Pages only when the repository contains standalone public material
 Do not enable Pages if the site would only duplicate:
 
 - the README,
-- the marketplace detail page (`https://github.com/netresearch/claude-code-marketplace#<slug>` or the future landing),
+- the marketplace detail page (`https://github.com/lufox-digital/claude-code-marketplace#<slug>` or the future landing),
 - installation instructions,
 - `SKILL.md`,
 - the basic example prompts.

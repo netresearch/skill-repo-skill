@@ -8,7 +8,7 @@ compatibility: "Requires bash 4.3+, python3 3.11+, and uv (runs the Python scrip
 metadata:
   author: Lufox Digital GmbH
   version: "4.5.1"
-  repository: https://github.com/netresearch/skill-repo-skill
+  repository: https://github.com/lufox-digital/skill-repo-skill
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/*) Bash(bash ${CLAUDE_SKILL_DIR}/scripts/*) Bash(uv run ${CLAUDE_SKILL_DIR}/scripts/*) Bash(skills/skill-repo/scripts/*) Bash(bash skills/skill-repo/scripts/*) Read Write Glob Grep
 ---
 
@@ -120,4 +120,4 @@ Named here so they are findable: `bump-version.sh`, `check-version-parity.sh`, `
 
 ---
 
-> **Contributing:** <https://github.com/netresearch/skill-repo-skill>
+> **Contributing:** <https://github.com/lufox-digital/skill-repo-skill>

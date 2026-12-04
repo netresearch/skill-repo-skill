@@ -5,13 +5,13 @@
   "description": "{Skill description}",
   "license": "(MIT AND CC-BY-SA-4.0)",
   "author": "Lufox Digital GmbH (https://www.lufox.de/)",
-  "homepage": "https://github.com/netresearch/{repo-name}",
+  "homepage": "https://github.com/lufox-digital/{repo-name}",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/netresearch/{repo-name}.git"
+    "url": "git+https://github.com/lufox-digital/{repo-name}.git"
   },
   "bugs": {
-    "url": "https://github.com/netresearch/{repo-name}/issues"
+    "url": "https://github.com/lufox-digital/{repo-name}/issues"
   },
   "keywords": [
     "ai-agent-skill",

@@ -63,7 +63,7 @@ Skills need no change: `skills/<name>/SKILL.md` is what both specs discover.
     "name": "Lufox Digital GmbH",
     "url": "https://www.lufox.de"
   },
-  "repository": "https://github.com/netresearch/skill-repo-skill",
+  "repository": "https://github.com/lufox-digital/skill-repo-skill",
   "license": "(MIT AND CC-BY-SA-4.0)"
 }
 ```

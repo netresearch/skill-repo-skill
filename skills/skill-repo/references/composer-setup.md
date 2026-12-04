@@ -41,7 +41,7 @@ Add `composer.json` to ALL skills **EXCEPT** those explicitly targeting non-PHP 
   "authors": [
     {
       "name": "Lufox Digital GmbH",
-      "email": "plugins@netresearch.de",
+      "email": "plugins@lufox.de",
       "homepage": "https://www.lufox.de/",
       "role": "Manufacturer"
     }

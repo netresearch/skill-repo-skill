@@ -5,7 +5,7 @@
 
 ## Repository Purpose
 
-This repository (`netresearch/skill-repo-skill`) defines the standard structure for all Lufox skill repositories. It provides:
+This repository (`lufox-digital/skill-repo-skill`) defines the standard structure for all Lufox skill repositories. It provides:
 
 - The **skill-repo skill** itself (how to create and maintain skill repos)
 - **Reusable CI workflows** consumed by all 29+ Lufox skill repos
@@ -129,4 +129,4 @@ Six documents describe this repo's layout / hosted reusable workflows and drift 
 5. `skills/skill-repo/templates/README.md.template` (Structure example shipped to new repos)
 6. `skills/skill-repo/checkpoints.yaml` (SR-32/SR-34 assert the expected structure/workflows)
 
-Fixing one without the others guarantees follow-up PRs (PR #86 fixed two of six; reviewers caught a third, and AGENTS.md + SR-34 still claimed a reusable that actually lives in `netresearch/.github`).
+Fixing one without the others guarantees follow-up PRs (PR #86 fixed two of six; reviewers caught a third, and AGENTS.md + SR-34 still claimed a reusable that actually lives in `lufox-digital/.github`).

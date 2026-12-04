@@ -318,7 +318,7 @@ llm_reviews:
       2. Baseline expectation: at minimum a caller for validate.yml and
          release.yml. For the canonical list of all reusable workflows
          hosted in skill-repo-skill, fetch
-         https://raw.githubusercontent.com/netresearch/skill-repo-skill/main/docs/ARCHITECTURE.md
+         https://raw.githubusercontent.com/lufox-digital/skill-repo-skill/main/docs/ARCHITECTURE.md
          and read the "Reusable CI Workflows" section — do NOT rely on
          a list embedded in this prompt, since enumerating it here has
          caused drift before.
@@ -384,7 +384,7 @@ llm_reviews:
       1. Read the canonical rubric — do NOT rely on a summary embedded
          in this prompt (an embedded copy would drift from the owning
          doc). Fetch
-         https://raw.githubusercontent.com/netresearch/skill-repo-skill/main/skills/skill-repo/references/skill-quality.md
+         https://raw.githubusercontent.com/lufox-digital/skill-repo-skill/main/skills/skill-repo/references/skill-quality.md
          and read the "Content value rubric" section. It defines six
          value categories: (1) org/project-specific knowledge,
          (2) version/ecosystem facts models get wrong, (3) retro-born

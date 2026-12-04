@@ -6,7 +6,7 @@
 # Consume from a skill repo's .pre-commit-config.yaml:
 #
 #   repos:
-#     - repo: https://github.com/netresearch/skill-repo-skill
+#     - repo: https://github.com/lufox-digital/skill-repo-skill
 #       rev: vX.Y.Z   # pin a tag; Renovate / Dependabot will bump
 #       hooks:
 #         - id: validate-skill
