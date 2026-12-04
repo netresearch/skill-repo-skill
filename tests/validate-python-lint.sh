@@ -35,7 +35,8 @@ check() { # check <name> <expected> <actual>
 
 # step_body <step name> — prints the `run: |` block of that step, or nothing
 step_body() {
-    python3 - "$WORKFLOW" "$1" <<'PY'
+    local step="$1"
+    python3 - "$WORKFLOW" "$step" <<'PY'
 import sys
 
 path, step = sys.argv[1], sys.argv[2]
@@ -68,7 +69,8 @@ fi
 
 # run_step <fixture dir> — runs the extracted step there, prints its exit code
 run_step() {
-    (cd "$1" && env -u VIRTUAL_ENV bash -e "$STEP" > "$1.log" 2>&1)
+    local dir="$1"
+    (cd "$dir" && env -u VIRTUAL_ENV bash -e "$STEP" > "$dir.log" 2>&1)
     echo $?
 }
 
