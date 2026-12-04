@@ -318,9 +318,10 @@ jobs:
           echo "=== ty check ==="
           # Unpinned on purpose, unlike ruff above: linters and dev tooling run
           # their newest release, and a release that turns this red is fixed
-          # in the calling repository, not pinned away. --exclude keeps the
+          # in the calling repository, not pinned away. @latest makes uvx
+          # refresh a cached older ty instead of reusing it. --exclude keeps the
           # vendored tools checkout out of the consumer's type check.
-          uvx --no-build ty check --output-format github --exclude .skill-repo-tools .
+          uvx --no-build ty@latest check --output-format github --exclude .skill-repo-tools .
 
       - name: Validate checkpoint schemas
         run: |

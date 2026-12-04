@@ -27,7 +27,7 @@ The scripts have no network listener and store no credentials. Only the fleet dr
 3. The release scripts write only inside the repository they are pointed at. Those that update versions or the changelog have a mode that writes nothing: `bump-version.sh` by default, `sync-plugin-manifest.sh --check`, `roll-changelog.py --dry-run`.
 4. The fleet release driver changes only repositories the operator listed and approved, creates each tag either on the merge commit of its version-bump pull request, after checking that it is part of the default branch, or, where no bump pull request is needed, on the default branch's tip, after checking that commits since the survey touch only version files and `CHANGELOG.md`, never moves a tag that exists on the remote, and leaves pull requests of other authors alone.
 5. A pull-request author cannot inject shell commands into this repository's workflows.
-6. Tools downloaded during CI are pinned, and the downloads that allow it are checked against a hash.
+6. Tools downloaded during CI are pinned, and the downloads that allow it are checked against a hash. One exception is deliberate: `ty` runs unpinned at its newest release, as a wheel only (`uvx --no-build`), because linters and dev tooling follow their newest release.
 7. A release can be verified against the workflow run that built it.
 
 ## Actors and trust boundaries
