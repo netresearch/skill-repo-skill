@@ -23,12 +23,12 @@ How external tools (notably `retro-skill`) materialize **skill improvements** or
 
 ## Scope
 
-This contract covers two destinations from [retro-skill](https://github.com/netresearch/retro-skill)'s destination taxonomy:
+This contract covers two destinations from [retro-skill](https://github.com/lufox-digital/retro-skill)'s destination taxonomy:
 
 - **`skill-update`** — PR against an existing skill repo
 - **`new-skill`** — Scaffolding of a new skill repo
 
-For the full destination taxonomy and routing heuristics, see [retro-skill/references/destination-taxonomy.md](https://github.com/netresearch/retro-skill/blob/main/references/destination-taxonomy.md).
+For the full destination taxonomy and routing heuristics, see [retro-skill/references/destination-taxonomy.md](https://github.com/lufox-digital/retro-skill/blob/main/references/destination-taxonomy.md).
 
 ## Failure-pattern schema
 
@@ -237,8 +237,8 @@ expectation could not be stated as an assertion at all and had to live in
 `samples.failing`. Both directions are now pinned in `tests/run-ab-evals.sh`.
 
 **Four rules for a pattern.** Each one comes from review findings on
-[git-workflow-skill#487](https://github.com/netresearch/git-workflow-skill/pull/487) and
-[typo3-testing-skill#268](https://github.com/netresearch/typo3-testing-skill/pull/268),
+[git-workflow-skill#487](https://github.com/lufox-digital/git-workflow-skill/pull/487) and
+[typo3-testing-skill#268](https://github.com/lufox-digital/typo3-testing-skill/pull/268),
 where 11 findings on two evals arrived over four review rounds:
 
 - **One fact per assertion.** An answer that must name two outcomes gets two assertions. A
@@ -256,7 +256,7 @@ where 11 findings on two evals arrived over four review rounds:
   is two assertions.
 
 **On a new or tightened eval, `samples` are required, not optional** (decided in
-[retro-skill#92](https://github.com/netresearch/retro-skill/issues/92)). `eval-validate.yml`
+[retro-skill#92](https://github.com/lufox-digital/retro-skill/issues/92)). `eval-validate.yml`
 writes the base branch's copy of the `evals.json` out on a pull request and hands it to the
 validator as `EVALS_BASE_FILE`; every eval that is new there, or whose `assertions` value
 differs from the base copy, must carry `samples.passing`. An eval nobody touched is never
@@ -286,7 +286,7 @@ force-fed. **There is no routing in this harness at all**, so no eval in any
 picked up.
 
 That is not hypothetical. Measured in
-[netresearch/agent-system-evals](https://github.com/netresearch/agent-system-evals),
+[lufox-digital/agent-system-evals](https://github.com/lufox-digital/agent-system-evals),
 `typo3-conformance` — the skill for what a TYPO3 extension declares about
 supported versions — sat in the fleet across three cases about exactly that and
 was loaded in **1 of 25 trials**, because its description never named those
@@ -390,9 +390,9 @@ Marketplace listing is a separate manual step (out of scope for this contract).
 
 ## See also
 
-- [retro-skill destination-taxonomy](https://github.com/netresearch/retro-skill/blob/main/references/destination-taxonomy.md) — Six destinations
-- [retro-skill patch-workflow](https://github.com/netresearch/retro-skill/blob/main/references/patch-workflow.md) — Workflow on the retro-skill side
-- [retro-skill eval-integration](https://github.com/netresearch/retro-skill/blob/main/references/eval-integration.md) — How retro reads evals when proposing skill-update
+- [retro-skill destination-taxonomy](https://github.com/lufox-digital/retro-skill/blob/main/references/destination-taxonomy.md) — Six destinations
+- [retro-skill patch-workflow](https://github.com/lufox-digital/retro-skill/blob/main/references/patch-workflow.md) — Workflow on the retro-skill side
+- [retro-skill eval-integration](https://github.com/lufox-digital/retro-skill/blob/main/references/eval-integration.md) — How retro reads evals when proposing skill-update
 - `skills/skill-repo/templates/` — Scaffolding templates
 - `skills/skill-repo/scripts/validate-evals.sh` — Eval validator
 - `skills/skill-repo/scripts/validate-skill.sh` — Structure validator

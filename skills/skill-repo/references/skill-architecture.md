@@ -185,7 +185,7 @@ step it names gets run.
 
 These are not this repository's answer-text evals. Every count below is read
 from tool-call telemetry: the `verifier/trajectory.json` Harbor records for each
-trial in `netresearch/agent-system-evals`, where a Skill invocation is a `Skill`
+trial in `lufox-digital/agent-system-evals`, where a Skill invocation is a `Skill`
 tool call and "ran it" means a `Bash` tool call whose arguments carry the step's
 own signature — the block's `types='…'` prefix, the runner's script name, the
 grep's alternation. Model `claude-haiku-4-5-20251001` under Claude Code, one
@@ -266,7 +266,7 @@ of those steps costs tokens, and each one can fail.
 Give the script the lookup instead. The agent names the change, and the script
 finds the entries it acts on — the configured account's entries, by sender and
 key, whichever client created them. `matrix-react.py --replace OLD NEW` in
-`netresearch/matrix-skill` swaps a status reaction this way: it reads the
+`lufox-digital/matrix-skill` swaps a status reaction this way: it reads the
 event's annotations through the relations API, keeps the ones the configured
 account sent, and redacts those. The agent does not need to carry a reaction id
 between calls.

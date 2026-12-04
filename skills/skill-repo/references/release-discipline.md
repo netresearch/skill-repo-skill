@@ -745,7 +745,7 @@ issues those PRs fixed. Add each reporter at the PR that fixed the issue, as a
 suffix on its bullet, and change nothing else:
 
 ```
-* fix: … by @author in https://github.com/netresearch/x-skill/pull/12 — reported by @reporter in #11
+* fix: … by @author in https://github.com/lufox-digital/x-skill/pull/12 — reported by @reporter in #11
 ```
 
 An issue in another repository takes the full reference
@@ -884,6 +884,6 @@ Releases made before the organisation rename (2026-12-04) are signed with the id
 
 Splitting attestation into a separate `needs: release` job (the original design here) creates a race: the GitHub Release publishes BEFORE the attestation exists, so anyone downloading in that window gets unsigned, un-attested artifacts. Folding everything into the same job before the upload eliminates the window — either the whole bundle (archives + signature + provenance) ships, or nothing does.
 
-Same pattern as `netresearch/.github/.github/workflows/golib-create-release.yml` and `netresearch/typo3-ci-workflows/.github/workflows/release.yml`. No reason for skill repos to diverge.
+Same pattern as `lufox-digital/.github/.github/workflows/golib-create-release.yml` and `lufox-digital/typo3-ci-workflows/.github/workflows/release.yml`. No reason for skill repos to diverge.
 
 The previously-documented `with: attest: true` opt-in is gone; the input is still declared as `DEPRECATED — ignored` so any caller that still passes it doesn't error syntactically, but every release now gets provenance unconditionally. Drop the `with:` block if `attest` was its only entry (also true for `bump`).

@@ -325,11 +325,11 @@ jobs:
           # the workflow that ran `cosign sign-blob` — that's THIS reusable
           # workflow, not the caller. For a reusable workflow invoked via
           # `uses: …@main`, the SAN looks like
-          #   https://github.com/netresearch/skill-repo-skill/.github/workflows/release.yml@refs/heads/main
+          #   https://github.com/lufox-digital/skill-repo-skill/.github/workflows/release.yml@refs/heads/main
           # (the ref reflects how the reusable was referenced, NOT the tag that
           # triggered the caller). Pin against the reusable's own path,
           # NOT ${{ github.repository }} (which is the caller's repo).
-          SIGNER_REPO: netresearch/skill-repo-skill
+          SIGNER_REPO: lufox-digital/skill-repo-skill
         run: |
           set -euo pipefail
           # Anchored regex: must START with the reusable's full URL plus an `@`.

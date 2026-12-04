@@ -4,7 +4,7 @@
 # Validation checklist — skill repository changes
 
 Agents **must** walk through this list before declaring a skill-repo task complete.
-Marketplace-only checks live in **`netresearch/claude-code-marketplace`/`AGENTS.md`** — do not merge those steps here.
+Marketplace-only checks live in **`lufox-digital/claude-code-marketplace`/`AGENTS.md`** — do not merge those steps here.
 
 ## Contents
 
@@ -78,7 +78,7 @@ Marketplace-only checks live in **`netresearch/claude-code-marketplace`/`AGENTS.
 
 - [ ] All links in touched docs resolve (internal paths and GitHub URLs).
 - [ ] `bash skills/skill-repo/scripts/validate-skill.sh` exits **0** from repo root.
-- [ ] If repo has CI calling `netresearch/skill-repo-skill/.github/workflows/validate.yml`, PR checks are green.
+- [ ] If repo has CI calling `lufox-digital/skill-repo-skill/.github/workflows/validate.yml`, PR checks are green.
 
 ## Optional extended validation
 
@@ -179,4 +179,4 @@ PY
 - Decline a change whose only effect is moving the verdict, and give the reason in the review.
 - A verdict that follows from the skill's purpose does not move by rewording: a skill whose job is writing agent configuration keeps that capability whatever its files say.
 
-Precedents: [netresearch/agent-rules-skill#94](https://github.com/netresearch/agent-rules-skill/issues/94) reported a `dangerous` verdict; checking each claim against the tree turned up four real defects, fixed with regression tests, and the proposed restructuring was declined because it would not have changed the verdict. [netresearch/concourse-ci-skill#76](https://github.com/netresearch/concourse-ci-skill/pull/76) proposes clearing `ssh_dir_access` by writing the key to `deploy_key` in the task root, then running `cd source/ansible` and passing `--private-key=../deploy_key`, which resolves to `source/deploy_key` — a file that is never written.
+Precedents: [lufox-digital/agent-rules-skill#94](https://github.com/lufox-digital/agent-rules-skill/issues/94) reported a `dangerous` verdict; checking each claim against the tree turned up four real defects, fixed with regression tests, and the proposed restructuring was declined because it would not have changed the verdict. [lufox-digital/concourse-ci-skill#76](https://github.com/lufox-digital/concourse-ci-skill/pull/76) proposes clearing `ssh_dir_access` by writing the key to `deploy_key` in the task root, then running `cd source/ansible` and passing `--private-key=../deploy_key`, which resolves to `source/deploy_key` — a file that is never written.

@@ -1288,7 +1288,7 @@ if [[ -f "$REPO_DIR/README.md" ]]; then
     # typo3-testing-skill showed 3.0.0 while the latest release was v5.22.1.
     # Warning only: a stale badge misleads readers but breaks nothing.
     if grep -qF -- 'img.shields.io/badge/version-' "$REPO_DIR/README.md"; then
-        warning "README.md has a static version badge (img.shields.io/badge/version-…) that no release step updates — use the live form https://img.shields.io/github/v/release/netresearch/<repo>?sort=semver linked to https://github.com/netresearch/<repo>/releases (see readme-template.md)"
+        warning "README.md has a static version badge (img.shields.io/badge/version-…) that no release step updates — use the live form https://img.shields.io/github/v/release/lufox-digital/<repo>?sort=semver linked to https://github.com/lufox-digital/<repo>/releases (see readme-template.md)"
     fi
 
     # Every documented slash-command should be enumerated in the README so the

@@ -22,7 +22,7 @@ Without long scrolling, the reader must see answers to:
 **Version badge (optional):** a README that shows its version under the title uses the live release badge, linked to the releases page:
 
 ```markdown
-[![Release](https://img.shields.io/github/v/release/netresearch/{repo-name}?sort=semver)](https://github.com/netresearch/{repo-name}/releases)
+[![Release](https://img.shields.io/github/v/release/lufox-digital/{repo-name}?sort=semver)](https://github.com/lufox-digital/{repo-name}/releases)
 ```
 
 A static `img.shields.io/badge/version-X.Y.Z-…` URL is updated by no release step (`bump-version.sh` and `check-version-parity.sh` do not read `README.md`), so it drifts from the latest tag; `validate-skill.sh` warns on it.
@@ -40,7 +40,7 @@ Use **exact** level-2 headings so agents can grep them:
 - `## Context requirements`
 - `## Example prompts` — **minimum three** fenced or bulleted realistic prompts (distinct scenarios).
 - `## Related skills` — slugs/URLs **or** explicit `none (justified: …)`.
-- `## Installation` — must include the Lufox marketplace path, **both** lines (`/plugin marketplace add netresearch/claude-code-marketplace` followed by `/plugin install {plugin-name}@netresearch-claude-code-marketplace`), **or** a pointer to the org-standard install doc. The `marketplace add` target is always the catalog repo — never the skill's own repo, which has no `marketplace.json` and fails.
+- `## Installation` — must include the Lufox marketplace path, **both** lines (`/plugin marketplace add lufox-digital/claude-code-marketplace` followed by `/plugin install {plugin-name}@netresearch-claude-code-marketplace`), **or** a pointer to the org-standard install doc. The `marketplace add` target is always the catalog repo — never the skill's own repo, which has no `marketplace.json` and fails.
 - `## Contributing`
 - `## License`
 

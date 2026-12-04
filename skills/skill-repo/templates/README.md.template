@@ -49,16 +49,16 @@
 
 ### Marketplace (recommended)
 
-Add the [Lufox marketplace](https://github.com/netresearch/claude-code-marketplace) once, then install this plugin from it:
+Add the [Lufox marketplace](https://github.com/lufox-digital/claude-code-marketplace) once, then install this plugin from it:
 
 ```bash
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 /plugin install {plugin-name}@netresearch-claude-code-marketplace
 ```
 
 `{plugin-name}` is the `name` this repo has in the marketplace catalog, which is not always the repo name. Only this route supports `claude plugin update` and shows a version in `/plugin`.
 
-> **Do not** run `/plugin marketplace add netresearch/{repo-name}`. `marketplace add` requires a `.claude-plugin/marketplace.json` catalog; this repo ships a `.claude-plugin/plugin.json` plugin manifest, so pointing it here fails with `Marketplace file not found`.
+> **Do not** run `/plugin marketplace add lufox-digital/{repo-name}`. `marketplace add` requires a `.claude-plugin/marketplace.json` catalog; this repo ships a `.claude-plugin/plugin.json` plugin manifest, so pointing it here fails with `Marketplace file not found`.
 
 ### Without a marketplace: skills directory (Claude Code 2.1.157+)
 
@@ -66,7 +66,7 @@ Clone the repo into your personal skills directory. Claude Code loads any folder
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/netresearch/{repo-name}.git \
+git clone https://github.com/lufox-digital/{repo-name}.git \
   ~/.claude/skills/{plugin-name}
 ```
 
@@ -77,14 +77,14 @@ Update with `git -C ~/.claude/skills/{plugin-name} pull` and start a new session
 Install with any [Agent Skills](https://agentskills.io)-compatible agent:
 
 ```bash
-npx skills add https://github.com/netresearch/{repo-name} --skill {skill-name}
+npx skills add https://github.com/lufox-digital/{repo-name} --skill {skill-name}
 ```
 
 > **Limitation:** `npx skills` installs `SKILL.md`-based skills only. It reads `.claude-plugin/plugin.json` to *locate* skills, not to register a plugin, so `hooks/`, `agents/`, `commands/`, `bin/` and `.mcp.json` are silently left out. Repos shipping any of those need the marketplace or skills-directory route for full functionality.
 
 ### Download release
 
-Download the [latest release](https://github.com/netresearch/{repo-name}/releases/latest) and extract to your agent’s skills directory.
+Download the [latest release](https://github.com/lufox-digital/{repo-name}/releases/latest) and extract to your agent’s skills directory.
 
 ### Composer (PHP projects)
 
@@ -92,7 +92,7 @@ Download the [latest release](https://github.com/netresearch/{repo-name}/release
 composer require netresearch/{repo-name}
 ```
 
-Requires [netresearch/composer-agent-skill-plugin](https://github.com/netresearch/composer-agent-skill-plugin).
+Requires [netresearch/composer-agent-skill-plugin](https://github.com/lufox-digital/composer-agent-skill-plugin).
 
 ### npm (Node projects)
 
@@ -102,7 +102,7 @@ npm install --save-dev \
   github:netresearch/{repo-name}
 ```
 
-Requires [@netresearch/agent-skill-coordinator](https://github.com/netresearch/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, allowlist the coordinator’s postinstall:
+Requires [@netresearch/agent-skill-coordinator](https://github.com/lufox-digital/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, allowlist the coordinator’s postinstall:
 
 ```json
 {
