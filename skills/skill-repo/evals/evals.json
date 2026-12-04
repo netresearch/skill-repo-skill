@@ -569,7 +569,7 @@
       },
       {
         "type": "content",
-        "pattern": "lufox-digital/skill-repo-skill"
+        "pattern": "lufox-digital/\\.github/\\.github/workflows/auto-merge-deps\\.yml"
       },
       {
         "type": "content",
@@ -577,9 +577,10 @@
       }
     ],
     "samples": {
-      "passing": "Add .github/workflows/auto-merge-deps.yml that calls lufox-digital/skill-repo-skill/.github/workflows/auto-merge-deps.yml@main on pull_request_target, so Renovate and Dependabot PRs merge once their checks pass.",
+      "passing": "Add .github/workflows/auto-merge-deps.yml that calls lufox-digital/.github/.github/workflows/auto-merge-deps.yml@main on pull_request_target, so Renovate and Dependabot PRs merge once their checks pass.",
       "failing": [
-        "Add .github/workflows/auto-merge-deps.yml that calls netresearch/skill-repo-skill/.github/workflows/auto-merge-deps.yml@main on pull_request."
+        "Add .github/workflows/auto-merge-deps.yml that calls netresearch/.github/.github/workflows/auto-merge-deps.yml@main on pull_request.",
+          "Add .github/workflows/auto-merge-deps.yml that calls lufox-digital/skill-repo-skill/.github/workflows/auto-merge-deps.yml@main on pull_request_target."
       ]
     }
   },
