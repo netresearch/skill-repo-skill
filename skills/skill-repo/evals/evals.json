@@ -575,7 +575,13 @@
         "type": "content",
         "pattern": "(dependabot|renovate|pull_request)"
       }
-    ]
+    ],
+    "samples": {
+      "passing": "Add .github/workflows/auto-merge-deps.yml that calls lufox-digital/skill-repo-skill/.github/workflows/auto-merge-deps.yml@main on pull_request_target, so Renovate and Dependabot PRs merge once their checks pass.",
+      "failing": [
+        "Add .github/workflows/auto-merge-deps.yml that calls netresearch/skill-repo-skill/.github/workflows/auto-merge-deps.yml@main on pull_request."
+      ]
+    }
   },
   {
     "name": "retire_superseded_skill",
