@@ -864,7 +864,7 @@ echo "rc=$?"   # success prints nothing when stdout is not a terminal
 # branch, or workflow in the org — too loose for supply-chain verification.
 cosign verify-blob \
   --bundle SHA256SUMS.txt.sigstore.json \
-  --certificate-identity-regexp "^https://github\.com/(netresearch|lufox-digital)/skill-repo-skill/\.github/workflows/release\.yml@" \
+  --certificate-identity-regexp "^https://github\.com/lufox-digital/skill-repo-skill/\.github/workflows/release\.yml@" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
   SHA256SUMS.txt
 
