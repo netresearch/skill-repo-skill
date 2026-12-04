@@ -819,7 +819,7 @@ Callers must grant three permissions on the calling job:
 # .github/workflows/release.yml in the consuming repo
 jobs:
   release:
-    uses: netresearch/skill-repo-skill/.github/workflows/release.yml@main
+    uses: lufox-digital/skill-repo-skill/.github/workflows/release.yml@main
     permissions:
       contents: write          # release upload
       id-token: write          # OIDC for sigstore (Cosign + attest-build-provenance)
@@ -843,7 +843,7 @@ so it cannot regress silently.
 
 ### Verify a downloaded release archive
 
-Both commands below pin verification to the **specific repository** that's expected to have produced the release. `--owner netresearch` and `https://github.com/netresearch/.*` are tempting shortcuts but match every workflow run in the org — meaning a compromised or unrelated netresearch repo could mint a valid-looking attestation against an artefact that was never released from this repo. Always pin to the named repo.
+Both commands below pin verification to the **specific repository** that's expected to have produced the release. `--owner lufox-digital` and `https://github.com/lufox-digital/.*` are tempting shortcuts but match every workflow run in the org — meaning a compromised or unrelated netresearch repo could mint a valid-looking attestation against an artefact that was never released from this repo. Always pin to the named repo.
 
 ```bash
 # SLSA build provenance (GitHub-native attestation API)
@@ -851,8 +851,8 @@ Both commands below pin verification to the **specific repository** that's expec
 # Archive name patterns: <skill>-skill-vX.Y.Z.zip and <plugin>-plugin-vX.Y.Z.zip.
 # --signer-workflow is required: the attestation is signed by the shared
 # reusable workflow, and --repo alone checks the signer against the consumer.
-gh attestation verify <skill-name>-skill-vX.Y.Z.zip --repo netresearch/<repo-name> \
-  --signer-workflow netresearch/skill-repo-skill/.github/workflows/release.yml
+gh attestation verify <skill-name>-skill-vX.Y.Z.zip --repo lufox-digital/<repo-name> \
+  --signer-workflow lufox-digital/skill-repo-skill/.github/workflows/release.yml
 echo "rc=$?"   # success prints nothing when stdout is not a terminal
 
 # Cosign sign-blob signature on the checksums (no GitHub API needed).
@@ -864,7 +864,7 @@ echo "rc=$?"   # success prints nothing when stdout is not a terminal
 # branch, or workflow in the org — too loose for supply-chain verification.
 cosign verify-blob \
   --bundle SHA256SUMS.txt.sigstore.json \
-  --certificate-identity-regexp "^https://github\.com/netresearch/skill-repo-skill/\.github/workflows/release\.yml@" \
+  --certificate-identity-regexp "^https://github\.com/(netresearch|lufox-digital)/skill-repo-skill/\.github/workflows/release\.yml@" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
   SHA256SUMS.txt
 

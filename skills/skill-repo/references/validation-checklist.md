@@ -63,7 +63,7 @@ Marketplace-only checks live in **`netresearch/claude-code-marketplace`/`AGENTS.
 
 ## GitHub Pages
 
-- [ ] `gh api repos/netresearch/<repo>/pages` returns **HTTP 404** (Pages disabled — the default).
+- [ ] `gh api repos/lufox-digital/<repo>/pages` returns **HTTP 404** (Pages disabled — the default).
 - [ ] **If Pages is enabled:** the PR description names which `repository-quality-rules.md` Pages criterion is satisfied, and the README contains the mandatory artefacts (justification, canonical URL, source path, build/deploy commands, link-checking, content-split note).
 
 ## Related skills

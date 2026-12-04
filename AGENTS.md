@@ -89,7 +89,7 @@ The `release.yml` workflow triggers on `v*` tags, validates that the tag matches
 
 ### Reusable Workflows (consumed by other repos)
 
-**`validate.yml`** -- the main validation pipeline, hosted in this repo. Other skill repos call it with `uses: netresearch/skill-repo-skill/.github/workflows/validate.yml@main`:
+**`validate.yml`** -- the main validation pipeline, hosted in this repo. Other skill repos call it with `uses: lufox-digital/skill-repo-skill/.github/workflows/validate.yml@main`:
 
 - Checks out the calling repo and sparse-checks out validation tools from this repo
 - Runs `validate-skill.sh` (structure, frontmatter, licensing, metadata consistency)
@@ -100,7 +100,7 @@ The `release.yml` workflow triggers on `v*` tags, validates that the tag matches
 - Python lint via `ruff` on all `*.py` files
 - Validates checkpoint YAML schemas
 
-**auto-merge for dependency PRs** -- lives in the org-level `netresearch/.github` repo, not here. Skill repos call it with `uses: netresearch/.github/.github/workflows/auto-merge-deps.yml@main`:
+**auto-merge for dependency PRs** -- lives in the org-level `lufox-digital/.github` repo, not here. Skill repos call it with `uses: lufox-digital/.github/.github/workflows/auto-merge-deps.yml@main`:
 
 - Triggers on PRs from `dependabot[bot]` or `renovate[bot]`
 - Auto-approves, waits for all CI checks to pass, then merges

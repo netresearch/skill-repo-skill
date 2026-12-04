@@ -8,14 +8,14 @@ How skills reach the Lufox Claude Code Marketplace, and what to update there by 
 ## Separation from skill-repo rules
 
 - **This document** explains what the catalogue holds and which of it is maintained by hand.
-- **Discovery, SEO, catalog completeness, and orphan rules for the marketplace Hub** live only in the marketplace repository: **[`AGENTS.md` in `netresearch/claude-code-marketplace`](https://github.com/netresearch/claude-code-marketplace/blob/main/AGENTS.md)**.
+- **Discovery, SEO, catalog completeness, and orphan rules for the marketplace Hub** live only in the marketplace repository: **[`AGENTS.md` in `lufox-digital/claude-code-marketplace`](https://github.com/lufox-digital/claude-code-marketplace/blob/main/AGENTS.md)**.
 - **Single skill repository quality** (README sections, `agents/openai.yaml`, GitHub Description/Topics, discovery YAML) lives here in **skill-repo-skill** — see [`repository-quality-rules.md`](repository-quality-rules.md), [`readme-template.md`](readme-template.md), [`skill-discovery-metadata.md`](skill-discovery-metadata.md).
 
 Do **not** duplicate marketplace governance prose in skill-repo references; link instead.
 
 ## Overview
 
-The [claude-code-marketplace](https://github.com/netresearch/claude-code-marketplace) is a catalogue of source references. It holds no copy of any skill: each entry in `.claude-plugin/marketplace.json` points at the skill repository, and Claude Code fetches the plugin (`SKILL.md`, `references/`, `scripts/`, `.claude-plugin/plugin.json` with its version) from that repository when a user installs or updates it.
+The [claude-code-marketplace](https://github.com/lufox-digital/claude-code-marketplace) is a catalogue of source references. It holds no copy of any skill: each entry in `.claude-plugin/marketplace.json` points at the skill repository, and Claude Code fetches the plugin (`SKILL.md`, `references/`, `scripts/`, `.claude-plugin/plugin.json` with its version) from that repository when a user installs or updates it.
 
 There is no sync job. The scheduled `sync-skills.yml` workflow, `.sync-config.json`, the `skills/` copy and the `notify-marketplace.yml` trigger were removed in marketplace commit `5bbd2ba` (2026-01-19). Nothing in the marketplace changes when a skill repository changes.
 
@@ -25,7 +25,7 @@ There is no sync job. The scheduled `sync-skills.yml` workflow, `.sync-config.js
 {
   "name": "my-skill",
   "description": "One short listing text, ≤ 300 characters (hard cap 500), unique.",
-  "source": { "source": "github", "repo": "netresearch/my-skill" },
+  "source": { "source": "github", "repo": "lufox-digital/my-skill" },
   "category": "development",
   "value_type": "..."
 }
@@ -48,7 +48,7 @@ Other marketplace surfaces with per-skill text, also maintained in the marketpla
 
 A change in the skill repository does not reach the catalogue on its own. In the same piece of work:
 
-1. Open a PR in `netresearch/claude-code-marketplace` that updates `plugins[].description` (and the README catalogue row if its text changes). Keep the catalogue text short; it is a listing text, not a copy of `plugin.json`.
+1. Open a PR in `lufox-digital/claude-code-marketplace` that updates `plugins[].description` (and the README catalogue row if its text changes). Keep the catalogue text short; it is a listing text, not a copy of `plugin.json`.
 2. Run `scripts/sync-codex-marketplace.sh` and commit the regenerated Codex catalogue.
 3. Run `./scripts/validate.sh` (description rules: present, ≤ 500, unique; README row; Codex catalogue in sync).
 4. If the site shows the text (landing cards, German copy in `site/src/_data/descriptions_de.json`, social images), follow `site/AGENTS.md`; landing changes need refreshed visual baselines from CI.
@@ -71,7 +71,7 @@ In one marketplace PR: add the entry to `.claude-plugin/marketplace.json`, a REA
 ### Add Marketplace
 
 ```bash
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 ```
 
 ### Browse Skills

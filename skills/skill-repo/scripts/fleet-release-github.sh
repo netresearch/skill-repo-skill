@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: Lufox Digital GmbH
 #
 # fleet-release-github.sh — fleet release driver for the PUBLIC GitHub skill
-# repos (github.com/<org>, default netresearch).
+# repos (github.com/<org>, default lufox-digital).
 #
 # Mechanizes references/release-discipline.md so a sweep stops hand-writing
 # driver scripts and re-earning their bugs (issue #218). Fleets on other hosts
@@ -51,7 +51,7 @@ source "$SCRIPT_DIR/fleet-release-common.sh"
 FR_HOST=github
 # shellcheck disable=SC2034  # consumed by the sourced engine's epilogues
 FR_DRIVER="$0"
-FR_ORG="${FR_ORG:-netresearch}"
+FR_ORG="${FR_ORG:-lufox-digital}"
 
 usage() {
     grep -v '^# SPDX-' "$0" | sed -n '2,33p' | sed 's/^# \{0,1\}//'

@@ -20,7 +20,7 @@
 #       types: [opened, synchronize, reopened]
 #   jobs:
 #     pr-quality:
-#       uses: netresearch/skill-repo-skill/.github/workflows/pr-quality.yml@main
+#       uses: lufox-digital/skill-repo-skill/.github/workflows/pr-quality.yml@main
 #       permissions:
 #         pull-requests: write
 #

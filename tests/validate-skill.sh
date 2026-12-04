@@ -786,16 +786,16 @@ reusable_case() {
     return 0
 }
 reusable_case real reject \
-    '    uses: netresearch/.github/.github/workflows/script-check.yml@d9e0aa0325124dbee7a2ad206f76dcf37347d0ba # main' \
+    '    uses: lufox-digital/.github/.github/workflows/script-check.yml@d9e0aa0325124dbee7a2ad206f76dcf37347d0ba # main' \
     "the hash pin found in a skill repository is rejected"
 reusable_case quoted reject \
-    "    uses: 'netresearch/skill-repo-skill/.github/workflows/validate.yml@0123456789abcdef0123456789abcdef01234567'" \
+    "    uses: 'lufox-digital/skill-repo-skill/.github/workflows/validate.yml@0123456789abcdef0123456789abcdef01234567'" \
     "a quoted hash pin is rejected"
 reusable_case spaced reject \
-    '    uses : netresearch/.github/.github/workflows/script-check.yml@0123456789abcdef0123456789abcdef01234567' \
+    '    uses : lufox-digital/.github/.github/workflows/script-check.yml@0123456789abcdef0123456789abcdef01234567' \
     "a hash pin written with a space before the colon is rejected"
 reusable_case main accept \
-    '    uses: netresearch/.github/.github/workflows/script-check.yml@main' \
+    '    uses: lufox-digital/.github/.github/workflows/script-check.yml@main' \
     "@main is accepted"
 reusable_case thirdparty accept \
     '    uses: actions/checkout/.github/workflows/x.yml@0123456789abcdef0123456789abcdef01234567' \

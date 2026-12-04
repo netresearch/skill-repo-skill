@@ -15,7 +15,7 @@ skill-repo-skill defines the standard structure for all Lufox skill repositories
 
 ### Reusable CI Workflows
 
-Located in `.github/workflows/`, these are called by other skill repos via `uses: netresearch/skill-repo-skill/.github/workflows/<name>.yml@main`:
+Located in `.github/workflows/`, these are called by other skill repos via `uses: lufox-digital/skill-repo-skill/.github/workflows/<name>.yml@main`:
 
 - **`validate.yml`** -- Main validation pipeline. Runs structure checks, frontmatter validation, licensing, metadata consistency, markdown/YAML lint, the composer.json schema (`composer validate`), ShellCheck, Python lint, and checkpoint schema validation.
 - **`release.yml`** -- Triggered on `v*` tags. Validates tag matches `plugin.json` version, packages each skill standalone and full plugin with checksums. Fails when a skill's `SKILL.md` references a path the archive does not carry.
@@ -43,7 +43,7 @@ on:
   pull_request:
 jobs:
   validate:
-    uses: netresearch/skill-repo-skill/.github/workflows/validate.yml@main
+    uses: lufox-digital/skill-repo-skill/.github/workflows/validate.yml@main
 ```
 
 Example for auto-merge:
@@ -56,7 +56,7 @@ on:
 permissions: {}
 jobs:
   auto-merge:
-    uses: netresearch/.github/.github/workflows/auto-merge-deps.yml@main
+    uses: lufox-digital/.github/.github/workflows/auto-merge-deps.yml@main
     permissions:
       contents: write
       pull-requests: write
