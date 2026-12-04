@@ -55,7 +55,7 @@ A change in the skill repository does not reach the catalogue on its own. In the
 
 The same applies to a renamed company or brand in descriptions: edit every affected entry by hand.
 
-A changed plugin **name** is more than a text edit. The catalogue `name` is the install identifier (`/plugin install <name>@netresearch-claude-code-marketplace`), so renaming it breaks existing installs and documented install commands. The Codex catalogue needs its entry name to match the plugin manifest; `scripts/sync-codex-marketplace.sh` keeps a small alias map (`codex_name`) for entries whose catalogue name differs from the manifest name. Change the catalogue name, the alias map and the README row together, and announce the new install command.
+A changed plugin **name** is more than a text edit. The catalogue `name` is the install identifier (`/plugin install <name>@netresearch-claude-code-marketplace`), so renaming it breaks existing installs and documented install commands. The Codex catalogue needs its entry name to match the plugin manifest; `scripts/sync-codex-marketplace.sh` keeps a small alias map (`codex_name`) for entries whose catalogue name differs from the manifest name. Change the catalogue name, the alias map and the README row together, and rename the slug in every per-slug file under `site/src/_data/` that `site/AGENTS.md` ("Per-slug data") lists, e.g. `descriptions_de.json`, `details_de.json` and `outputs_en.json`: the site build fails on a missing key. Then announce the new install command.
 
 ## Adding a skill to the marketplace
 
