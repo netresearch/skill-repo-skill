@@ -755,7 +755,7 @@ if command -v gh > /dev/null 2>&1; then
     } > "$MWD/survey.jsonl"
     mkdir -p "$WORK/mbase/bump-me" "$WORK/mbase/prepared"
     git init -q --bare "$WORK/mbase/bump-me/.bare"
-    git -C "$WORK/mbase/bump-me/.bare" remote add origin https://github.com/netresearch/bump-me.git
+    git -C "$WORK/mbase/bump-me/.bare" remote add origin https://github.com/lufox-digital/bump-me.git
     git init -q --bare "$WORK/mbase/prepared/.bare"
     git -C "$WORK/mbase/prepared/.bare" remote add origin https://github.com/someone-else/prepared.git
     out=$(FR_BASE_DIR="$WORK/mbase" FR_SELF_LOGIN=sweep-bot bash "$SCRIPTS/fleet-release-github.sh" manifest --workdir "$MWD" 2>&1)
