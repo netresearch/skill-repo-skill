@@ -801,7 +801,7 @@ def update_link_reference_definitions(new_lines, new_heading, version):
         stem = url[: -len("...HEAD")] if url.endswith("...HEAD") else None
         old_m = re.search(r"v?\d+\.\d+\.\d+$", stem) if stem else None
         head_m = re.match(r"^##\s+\[(?P<label>[^\]]+)\]", new_heading)
-        if not old_m or not head_m:
+        if not stem or not old_m or not head_m:
             return (
                 "WARNING: link-reference definitions found but not in the "
                 "known compare-range shape — update [Unreleased] and add "
