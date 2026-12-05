@@ -938,6 +938,25 @@ support_case() {
 support_case none '{"name":"x","version":"1.0.0","author":{"name":"x","url":"https://www.lufox.de"}}' ok "plugin.json without support passes"
 support_case present '{"name":"x","version":"1.0.0","author":{"name":"x","url":"https://www.lufox.de"},"support":{"issues":"https://github.com/x/y/issues"}}' error "plugin.json with support is an error"
 
+# bin_case <name> <make-bin:yes|no> <ok|error> <label>
+bin_case() {
+    local name="$1" make="$2" want="$3" label="$4" dir out got=none
+    dir="$TMP/bin_$name"
+    rm -rf "$dir"; mkdir -p "$dir"
+    [[ "$make" == yes ]] && { mkdir -p "$dir/bin"; printf '#!/bin/sh\n' > "$dir/bin/tool"; }
+    out="$(bash "$VALIDATOR" "$dir" 2>&1)"
+    if grep -qF 'no top-level bin/ directory' <<<"$out"; then
+        got=ok
+    elif grep -qF 'top-level bin/ found' <<<"$out"; then
+        got=error
+    fi
+    if [[ "$got" == "$want" ]]; then ((PASS++)); else
+        echo "  FAIL $label: expected $want, got $got"; ((FAIL++)); fi
+    return 0
+}
+bin_case none no ok "a repository without bin/ passes"
+bin_case present yes error "a top-level bin/ is an error"
+
 # readme_brand_case <name> <readme-body> <ok|warn> <label>
 readme_brand_case() {
     local name="$1" body="$2" want="$3" label="$4" dir out got=none
