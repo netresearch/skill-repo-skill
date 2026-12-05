@@ -1102,6 +1102,23 @@ PYEOF
                 error "plugin.json author.url must be https://www.lufox.de or https://www.netresearch.de (got: $AUTHOR_URL)" ;;
         esac
     fi
+
+    # support is a Composer field, not a Claude Code manifest field. The
+    # claude.ai marketplace import strips it and warns once per plugin, and a
+    # reviewer re-added it once after it was removed (see
+    # references/agent-plugins-compat.md). It belongs in composer.json only.
+    HAS_SUPPORT=$(python3 - "$PLUGIN_FILE" <<'PYEOF' 2>/dev/null || echo "unreadable"
+import json, sys
+with open(sys.argv[1], 'r') as f:
+    data = json.load(f)
+print("yes" if isinstance(data, dict) and "support" in data else "no")
+PYEOF
+)
+    case "$HAS_SUPPORT" in
+        no)  success "plugin.json has no support field" ;;
+        yes) error "plugin.json has a 'support' field, which is no Claude Code manifest field; keep it in composer.json only (the claude.ai marketplace import strips it with a warning)" ;;
+        *)   error "plugin.json could not be read for the support check" ;;
+    esac
 else
     error ".claude-plugin/plugin.json not found"
 fi

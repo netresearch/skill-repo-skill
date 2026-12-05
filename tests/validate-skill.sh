@@ -919,6 +919,25 @@ author_url_case lufox_slash 'https://www.lufox.de/' ok "the Lufox URL with a tra
 author_url_case netresearch 'https://www.netresearch.de' ok "the former Netresearch URL still passes"
 author_url_case other 'https://example.com' error "any other URL is an error"
 
+# support_case <name> <plugin.json> <ok|error> <label>
+support_case() {
+    local name="$1" json="$2" want="$3" label="$4" dir out got=none
+    dir="$TMP/sp_$name"
+    rm -rf "$dir"; mkdir -p "$dir/.claude-plugin"
+    printf '%s\n' "$json" > "$dir/.claude-plugin/plugin.json"
+    out="$(bash "$VALIDATOR" "$dir" 2>&1)"
+    if grep -qF 'plugin.json has no support field' <<<"$out"; then
+        got=ok
+    elif grep -qF "plugin.json has a 'support' field" <<<"$out"; then
+        got=error
+    fi
+    if [[ "$got" == "$want" ]]; then ((PASS++)); else
+        echo "  FAIL $label: expected $want, got $got"; ((FAIL++)); fi
+    return 0
+}
+support_case none '{"name":"x","version":"1.0.0","author":{"name":"x","url":"https://www.lufox.de"}}' ok "plugin.json without support passes"
+support_case present '{"name":"x","version":"1.0.0","author":{"name":"x","url":"https://www.lufox.de"},"support":{"issues":"https://github.com/x/y/issues"}}' error "plugin.json with support is an error"
+
 # readme_brand_case <name> <readme-body> <ok|warn> <label>
 readme_brand_case() {
     local name="$1" body="$2" want="$3" label="$4" dir out got=none
