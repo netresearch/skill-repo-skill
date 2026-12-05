@@ -46,7 +46,7 @@ issues under the `repository` host where they already live.
 Removing it once is not enough while a reviewer can suggest it back:
 `typo3-ddev-skill` dropped the key deliberately in `46b5fd6` ("fix: remove
 unsupported 'support' field from plugin.json", 2026-02-24) and a Copilot review
-reinstated it five weeks later in `1ae6b43`. Seven of the forty plugins in
+reinstated it five weeks later in `1ae6b43`. `scripts/validate-skill.sh` therefore fails on a `support` field in `.claude-plugin/plugin.json`. Seven of the forty plugins in
 `netresearch/claude-code-marketplace` still carried it on 2026-09-17.
 
 Skills need no change: `skills/<name>/SKILL.md` is what both specs discover.
