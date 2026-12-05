@@ -1123,6 +1123,18 @@ else
     error ".claude-plugin/plugin.json not found"
 fi
 
+# --- No top-level bin/ ---
+# Claude Code puts a plugin's bin/ on PATH, and the claude.ai organization
+# marketplace import skips a plugin that has one ("Plugin contains a top-level
+# bin/ directory"); the plugin then stays at its last synced version. The
+# checklist named the rule without a check, and php-ast-edit-skill shipped a
+# bin/ until 2026-12-05 (see references/validation-checklist.md).
+if [[ -e "$REPO_DIR/bin" ]]; then
+    error "top-level bin/ found; the claude.ai marketplace import skips a plugin with one - move the executables to scripts/ (or another directory) and call them by full path"
+else
+    success "no top-level bin/ directory"
+fi
+
 # --- Portable manifest checks (Agent Plugins 1.0.0) ---
 # Root ./plugin.json is the portable manifest every Agent Plugins client reads.
 # It is the source of truth for shared metadata; .claude-plugin/plugin.json is
